@@ -191,18 +191,24 @@
         color: #c6ff34;
         background: rgba(198, 255, 52, 0.06);
       }
-      .nav-hire {
+      .nav-hire,
+      .nav-cv {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.68rem;
         letter-spacing: 0.08em;
-        color: rgba(245, 245, 245, 0.55);
+        color: rgba(245, 245, 245, 0.65);
         text-decoration: none;
         border: 1px solid rgba(178, 213, 229, 0.18);
-        padding: 8px 22px;
+        padding: 8px 18px;
         border-radius: 100px;
-        transition: color 0.2s, border-color 0.2s;
+        transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+        white-space: nowrap;
       }
-      .nav-hire:hover {
+      .nav-hire {
+        padding: 8px 22px;
+      }
+      .nav-hire:hover,
+      .nav-cv:hover {
         color: #c6ff34;
         border-color: rgba(198, 255, 52, 0.4);
       }
@@ -967,7 +973,8 @@
         .nav-pill {
           display: none !important;
         }
-        .nav-hire {
+        .nav-hire,
+        .nav-cv {
           display: none !important;
         }
         #nav-hamburger {
@@ -1366,6 +1373,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        text-decoration: none;
         background: rgba(245, 245, 245, 0.04);
         color: rgba(245, 245, 245, 0.85);
         border: 1px solid rgba(178, 213, 229, 0.2);
@@ -1457,6 +1465,41 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        min-width: 0;
+      }
+      .pd-browser-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .pd-view-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .pd-view-tabs[hidden] {
+        display: none;
+      }
+      .pd-view-tab {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.56rem;
+        letter-spacing: 0.06em;
+        color: rgba(245, 245, 245, 0.58);
+        background: transparent;
+        border: 1px solid rgba(178, 213, 229, 0.14);
+        padding: 4px 10px;
+        border-radius: 100px;
+        transition: color 160ms ease-out, border-color 160ms ease-out,
+          background-color 160ms ease-out, transform 140ms ease-out;
+      }
+      .pd-view-tab:active {
+        transform: scale(0.96);
+      }
+      .pd-view-tab[aria-selected="true"] {
+        color: #c6ff34;
+        border-color: rgba(198, 255, 52, 0.42);
+        background: rgba(198, 255, 52, 0.1);
       }
       .pd-bar-ext {
         font-family: "JetBrains Mono", monospace;
@@ -1480,6 +1523,7 @@
         object-fit: cover;
         object-position: top center;
         display: block;
+        transition: opacity 160ms ease-out;
       }
       .pd-shot-fallback {
         position: absolute;
@@ -1491,6 +1535,123 @@
       }
       .pd-shot-fallback[hidden] {
         display: none;
+      }
+
+      .pd-repo-badge {
+        display: inline-flex;
+        align-items: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+        color: rgba(178, 213, 229, 0.78);
+        border: 1px solid rgba(178, 213, 229, 0.16);
+        background: rgba(178, 213, 229, 0.05);
+        padding: 11px 16px;
+        border-radius: 100px;
+      }
+      .pd-repo-badge[hidden],
+      #pd-code-link[hidden] {
+        display: none;
+      }
+
+      .pd-outcomes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .pd-outcome-cell {
+        background: rgba(245, 245, 245, 0.025);
+        border: 1px solid rgba(178, 213, 229, 0.1);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .pd-outcome-val {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 1.08rem;
+        letter-spacing: -0.02em;
+        color: #f5f5f5;
+        margin-bottom: 4px;
+      }
+      .pd-outcome-lbl {
+        font-family: "Sora", sans-serif;
+        font-size: 0.72rem;
+        line-height: 1.45;
+        color: rgba(245, 245, 245, 0.68);
+      }
+
+      .pd-tradeoff {
+        background: rgba(198, 255, 52, 0.03);
+        border: 1px solid rgba(198, 255, 52, 0.16);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+      }
+
+      /* ═══ RECRUITER META STRIPS (HERO / ABOUT / CONTACT) ═══ */
+      #h-meta {
+        margin-top: 26px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(178, 213, 229, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      .h-avail {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        color: rgba(245, 245, 245, 0.72);
+      }
+      .h-quick-links {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .h-quick-links a {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+        color: rgba(178, 213, 229, 0.78);
+        text-decoration: none;
+        transition: color 180ms ease-out;
+      }
+      .about-certs {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(178, 213, 229, 0.1);
+      }
+      .about-certs-lbl {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+        color: rgba(178, 213, 229, 0.72);
+        margin-bottom: 10px;
+      }
+      .about-certs-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-family: "Sora", sans-serif;
+        font-size: 0.76rem;
+        color: rgba(245, 245, 245, 0.72);
+      }
+      .contact-avail {
+        text-align: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+        color: rgba(178, 213, 229, 0.78);
+        margin-bottom: 18px;
       }
 
       .pd-section-kicker {
@@ -1632,8 +1793,13 @@
           border-color: rgba(198, 255, 52, 0.4);
           background: rgba(198, 255, 52, 0.06);
         }
-        .pd-bar-ext:hover {
+        .pd-bar-ext:hover,
+        .h-quick-links a:hover {
           color: #c6ff34;
+        }
+        .pd-view-tab:hover {
+          color: #c6ff34;
+          border-color: rgba(198, 255, 52, 0.35);
         }
         .pd-nav-btn:hover {
           border-color: rgba(198, 255, 52, 0.35);
@@ -1643,6 +1809,7 @@
 
       @media (hover: none), (pointer: coarse) {
         .proj-row,
+        .nav-cv,
         #proj-drawer button,
         #proj-drawer a {
           cursor: pointer !important;
@@ -1681,6 +1848,13 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 14px 16px;
         }
+        .pd-outcomes {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .pd-browser-bar {
+          flex-wrap: wrap;
+        }
         .pd-narrative {
           grid-template-columns: 1fr;
           gap: 14px;
@@ -1697,7 +1871,8 @@
       @media (prefers-reduced-motion: reduce) {
         #proj-drawer,
         #proj-drawer-backdrop,
-        #pd-content {
+        #pd-content,
+        .pd-shot-frame img {
           transition: none !important;
         }
         #proj-drawer {
@@ -1766,6 +1941,15 @@
         >
           ES
         </button>
+        <a
+          href="assets/CV-Kevin.pdf"
+          download="CV-Kevin-Ariel-Gonzalez.pdf"
+          target="_blank"
+          rel="noopener"
+          class="nav-cv"
+          id="nav-cv-btn"
+          >CV ↓</a
+        >
         <a href="#contact" class="nav-hire" id="nav-hire-btn">Hire me ↗</a>
         <button
           id="nav-hamburger"
@@ -1800,6 +1984,14 @@
           target="_blank"
           rel="noopener"
           >LinkedIn</a
+        >
+        <a
+          href="assets/CV-Kevin.pdf"
+          download="CV-Kevin-Ariel-Gonzalez.pdf"
+          target="_blank"
+          rel="noopener"
+          id="mob-cv-link"
+          >CV ↓</a
         >
       </div>
     </div>
@@ -2145,6 +2337,35 @@
                   class="nav-link"
                   style="color: rgba(245, 245, 245, 0.55)"
                   >Let's talk ↗</a
+                >
+              </div>
+            </div>
+
+            <div id="h-meta">
+              <span class="h-avail">
+                <span class="pd-live-dot" aria-hidden="true"></span>
+                <span id="h-avail-txt">CDMX · Open to Full-time &amp; Remote</span>
+              </span>
+              <div class="h-quick-links">
+                <a
+                  href="https://github.com/ArielVisuals"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub ↗</a
+                >
+                <a
+                  href="https://linkedin.com/in/arielvisuals"
+                  target="_blank"
+                  rel="noopener"
+                  >LinkedIn ↗</a
+                >
+                <a
+                  href="assets/CV-Kevin.pdf"
+                  download="CV-Kevin-Ariel-Gonzalez.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  id="h-cv-link"
+                  >Resume PDF ↓</a
                 >
               </div>
             </div>
@@ -2758,6 +2979,14 @@
             ><span class="skill-tag">Kubernetes</span
             ><span class="skill-tag">Redis</span>
           </div>
+          <div id="about-certs" class="about-certs">
+            <div id="about-certs-lbl" class="about-certs-lbl">CREDENTIALS</div>
+            <div class="about-certs-list">
+              <span>Oracle ONE · React</span>
+              <span>Google · UX Design</span>
+              <span>UPIITA IPN · Telematics Eng.</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2837,8 +3066,8 @@
             </article>
 
             <article class="jr-item">
-              <span class="jr-ghost" aria-hidden="true">2022</span>
-              <div class="jr-label">2022 · 1 year</div>
+              <span class="jr-ghost" aria-hidden="true">2021</span>
+              <div class="jr-label">2021 — 2022 · Fiverr</div>
               <div class="jr-imgwrap">
                 <img
                   src="assets/fiverr.webp"
@@ -2849,14 +3078,13 @@
               <h3 class="jr-title">Freelance</h3>
               <div class="jr-sub">Web design & brand identity</div>
               <p class="jr-desc">
-                A year shipping websites and brand identities for clients:
-                naming, visual systems and the sites to carry them.
+                Over a year delivering websites, landing pages, and brand identity systems for international clients across retail, restaurant, and tech sectors.
               </p>
             </article>
 
             <article class="jr-item">
-              <span class="jr-ghost" aria-hidden="true">2024</span>
-              <div class="jr-label">2024 · 9 months</div>
+              <span class="jr-ghost" aria-hidden="true">2023</span>
+              <div class="jr-label">2023 — 2024 · CDMX</div>
               <div class="jr-imgwrap">
                 <img
                   src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=80"
@@ -2869,8 +3097,7 @@
               <h3 class="jr-title">Kreative Developer Experts</h3>
               <div class="jr-sub">Frontend & UX/UI</div>
               <p class="jr-desc">
-                Nine months building interfaces and product experiences: from
-                wireframe to production frontend.
+                Led responsive frontend layout in React, built scalable Figma design systems, and partnered with backend teams on REST API integrations.
               </p>
             </article>
           </div>
@@ -5851,12 +6078,16 @@
             ></p>
           </form>
         </div>
+        <p id="contact-avail" class="contact-avail">
+          CDMX, Mexico · Open to full-time, remote &amp; freelance roles
+        </p>
         <div
           style="
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 40px;
+            flex-wrap: wrap;
+            gap: 24px 40px;
           "
         >
           <a
@@ -5894,6 +6125,31 @@
                 d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
               /></svg
             >LinkedIn
+          </a>
+          <a
+            href="assets/CV-Kevin.pdf"
+            download="CV-Kevin-Ariel-Gonzalez.pdf"
+            target="_blank"
+            rel="noopener"
+            class="social-link"
+            id="contact-cv-link"
+          >
+            <svg
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="contact-cv-lbl">Resume PDF</span>
           </a>
         </div>
       </div>
@@ -6001,6 +6257,31 @@
                 <span id="pd-live-label">Visit live site</span>
                 <span aria-hidden="true">↗</span>
               </a>
+              <a
+                id="pd-code-link"
+                class="pd-btn-ghost"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                  />
+                </svg>
+                <span id="pd-code-label">View code</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span id="pd-repo-badge" class="pd-repo-badge" hidden
+                >Private repo</span
+              >
               <button type="button" id="pd-copy-link" class="pd-btn-ghost">
                 <span id="pd-copy-label">Copy project link</span>
               </button>
@@ -6013,12 +6294,12 @@
               <dd id="pd-meta-role"></dd>
             </div>
             <div class="pd-meta-cell">
-              <dt id="pd-lbl-type">Type</dt>
-              <dd id="pd-meta-type"></dd>
+              <dt id="pd-lbl-ownership">Ownership</dt>
+              <dd id="pd-meta-ownership"></dd>
             </div>
             <div class="pd-meta-cell">
-              <dt id="pd-lbl-year">Year</dt>
-              <dd id="pd-meta-year"></dd>
+              <dt id="pd-lbl-type">Type</dt>
+              <dd id="pd-meta-type"></dd>
             </div>
             <div class="pd-meta-cell">
               <dt id="pd-lbl-status">Status</dt>
@@ -6035,15 +6316,24 @@
                 <span></span><span></span><span></span>
               </div>
               <span id="pd-domain" class="pd-domain"></span>
-              <a
-                id="pd-bar-link"
-                class="pd-bar-ext"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open live site in new tab"
-                >↗</a
-              >
+              <div class="pd-browser-right">
+                <div
+                  id="pd-view-tabs"
+                  class="pd-view-tabs"
+                  role="tablist"
+                  aria-label="Screenshot views"
+                  hidden
+                ></div>
+                <a
+                  id="pd-bar-link"
+                  class="pd-bar-ext"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open live site in new tab"
+                  >↗</a
+                >
+              </div>
             </div>
             <div class="pd-shot-frame" id="pd-shot-frame">
               <img
@@ -6056,6 +6346,12 @@
               <div class="pd-shot-fallback" id="pd-shot-fallback" hidden></div>
             </div>
           </figure>
+
+          <div
+            id="pd-outcomes"
+            class="pd-outcomes"
+            aria-label="Project scale and outcomes"
+          ></div>
 
           <div class="pd-narrative">
             <section class="pd-narr-block">
@@ -6073,6 +6369,13 @@
               Engineering &amp; UX highlights
             </h3>
             <ol id="pd-highlights-list" class="pd-hl-list"></ol>
+          </section>
+
+          <section id="pd-tradeoff-section" class="pd-tradeoff">
+            <h3 id="pd-lbl-tradeoff" class="pd-section-kicker">
+              Key technical decision
+            </h3>
+            <p id="pd-tradeoff" class="pd-prose"></p>
           </section>
 
           <section class="pd-stack-section">
@@ -6157,23 +6460,28 @@
           dot.style.top = my + "px";
           if (rafId === null) rafId = requestAnimationFrame(tick);
         });
-        document
-          .querySelectorAll("a,button,[data-magnetic],.proj-row")
-          .forEach((el) => {
-            el.addEventListener("mouseenter", () => {
-            dot.style.width = "4px";
-            dot.style.height = "4px";
-            ring.style.width = "52px";
-            ring.style.height = "52px";
-            ring.style.borderColor = "rgba(198,255,52,.75)";
-          });
-          el.addEventListener("mouseleave", () => {
-            dot.style.width = "8px";
-            dot.style.height = "8px";
-            ring.style.width = "32px";
-            ring.style.height = "32px";
-            ring.style.borderColor = "rgba(198,255,52,.45)";
-          });
+        document.addEventListener("mouseover", (e) => {
+          const interactive = e.target.closest(
+            "a,button,[data-magnetic],.proj-row"
+          );
+          if (!interactive) return;
+          dot.style.width = "4px";
+          dot.style.height = "4px";
+          ring.style.width = "52px";
+          ring.style.height = "52px";
+          ring.style.borderColor = "rgba(198,255,52,.75)";
+        });
+        document.addEventListener("mouseout", (e) => {
+          const interactive = e.target.closest(
+            "a,button,[data-magnetic],.proj-row"
+          );
+          if (!interactive) return;
+          if (e.relatedTarget && interactive.contains(e.relatedTarget)) return;
+          dot.style.width = "8px";
+          dot.style.height = "8px";
+          ring.style.width = "32px";
+          ring.style.height = "32px";
+          ring.style.borderColor = "rgba(198,255,52,.45)";
         });
       })();
 
@@ -6311,7 +6619,14 @@
         if (typeof gsap === "undefined" || REDUCED_MOTION) {
           const win = document.getElementById("mac-window");
           if (win) win.style.opacity = "1";
-          ["h-name", "h-eye", "h-tag", "h-cta", "h-scroll"].forEach((id) => {
+          [
+            "h-name",
+            "h-eye",
+            "h-tag",
+            "h-cta",
+            "h-meta",
+            "h-scroll",
+          ].forEach((id) => {
             const el = document.getElementById(id);
             if (el) {
               el.style.opacity = "1";
@@ -6368,6 +6683,17 @@
               duration: 0.55,
               ease: "back.out(1.4)",
               delay: 1.1,
+            }
+          );
+          gsap.fromTo(
+            "#h-meta",
+            { opacity: 0, y: 10 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              ease: "power3.out",
+              delay: 1.24,
             }
           );
           return;
@@ -6826,6 +7152,17 @@
                 }
               );
               gsap.fromTo(
+                "#h-meta",
+                { opacity: 0, y: 10 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.56,
+                  ease: "power3.out",
+                  delay: d0 + 0.78,
+                }
+              );
+              gsap.fromTo(
                 "#h-scroll",
                 { opacity: 0 },
                 { opacity: 1, duration: 0.52, delay: d0 + 0.86 }
@@ -7056,16 +7393,26 @@
             title: "Mind App",
             domain: "mind-app-omega.vercel.app",
             link: "https://mind-app-omega.vercel.app/",
+            repo: null,
             bg: "linear-gradient(135deg, #0e122b, #191c3d)",
             thumb: `<img src="assets/mind-logo.png" alt="Mind App" style="width:100%;height:100%;object-fit:contain;padding:8px;display:block;" />`,
-            screenshot: "assets/proj-mind.png",
+            screenshots: [
+              { src: "assets/proj-mind.png", en: "Overview", es: "Vista general" },
+              { src: "assets/proj-mind-2.png", en: "Product UI", es: "Interfaz" },
+            ],
             stack: ["React", "Node.js", "PostgreSQL", "REST API", "PWA"],
             en: {
               summary:
                 "Productivity workspace unifying daily tasks, habit streaks, 12-week goals, and wellbeing check-ins in one platform.",
               role: "Full Stack & UX/UI",
+              ownership: "Solo · End-to-End",
               type: "Productivity Web App",
               status: "Live in production",
+              outcomes: [
+                { val: "4 modules", label: "Tasks, habits, 12-week goals & wellbeing" },
+                { val: "2,000+", label: "Habits completed on the platform" },
+                { val: "Code-split PWA", label: "Lazy routes & installable manifest" },
+              ],
               challenge:
                 "People split tasks, habits, and quarterly goals across disconnected apps, losing sight of how daily execution shapes long-term progress and personal wellbeing.",
               solution:
@@ -7084,13 +7431,21 @@
                   desc: "Lazy-loaded route chunks, Geist and DM Sans variable fonts, and web manifest support for fast mobile access.",
                 },
               ],
+              tradeoff:
+                "Split authentication routes (Login and Register) into separate lazy chunks and preloaded variable Geist and DM Sans fonts so initial load stays lightweight while keeping all four productivity modules unified under one shared state model.",
             },
             es: {
               summary:
                 "Sistema de productividad que unifica tareas diarias, rachas de hábitos, metas de 12 semanas y métricas de bienestar en una sola plataforma.",
               role: "Full Stack y UX/UI",
+              ownership: "Individual · End-to-End",
               type: "App Web de Productividad",
               status: "En producción",
+              outcomes: [
+                { val: "4 módulos", label: "Tareas, hábitos, metas y bienestar" },
+                { val: "+2,000", label: "Hábitos completados en la plataforma" },
+                { val: "PWA modular", label: "Rutas diferidas y manifiesto instalable" },
+              ],
               challenge:
                 "Muchas personas reparten tareas, hábitos y objetivos trimestrales en apps aisladas, perdiendo claridad sobre cómo su ejecución diaria impacta sus metas y bienestar.",
               solution:
@@ -7109,6 +7464,8 @@
                   desc: "Carga diferida por rutas, tipografía variable Geist y DM Sans y manifiesto instalable para uso ágil en móvil.",
                 },
               ],
+              tradeoff:
+                "Separé las rutas de autenticación en chunks diferidos y precargué las fuentes variables Geist y DM Sans para mantener una carga inicial rápida sin fragmentar el estado compartido entre los cuatro módulos.",
             },
           },
           {
@@ -7119,22 +7476,35 @@
             title: "Forja: Hypertrophy App",
             domain: "forja-hypertrophy.vercel.app",
             link: "https://forja-hypertrophy.vercel.app/",
+            repo: "https://github.com/ArielVisuals/ForjaHypertrophy",
             bg: "#0A0A0B",
             thumb: `<img src="assets/forja-logo.png" alt="Forja" style="width:100%;height:100%;object-fit:contain;padding:6px;display:block;" />`,
-            screenshot: "assets/proj-forja.png",
+            screenshots: [
+              { src: "assets/proj-forja.png", en: "Overview", es: "Vista general" },
+              { src: "assets/proj-forja-2.png", en: "Features", es: "Funciones" },
+            ],
             stack: [
               "Astro",
+              "React",
               "TypeScript",
+              "Drizzle ORM",
               "PostgreSQL",
-              "PWA Offline",
-              "AI Analysis",
+              "Capacitor",
+              "Groq AI",
+              "Vitest",
             ],
             en: {
               summary:
                 "Hypertrophy training and 1-on-1 coaching platform for logging sets, RIR/RPE, nutrition, and AI-assisted session analysis.",
               role: "Full Stack & Product Design",
+              ownership: "Solo · End-to-End",
               type: "Fitness & Coaching PWA",
               status: "Live in production",
+              outcomes: [
+                { val: "1,324", label: "Exercises in structured catalog" },
+                { val: "Offline-first", label: "Local session queue for gym use" },
+                { val: "Web + Native", label: "Astro PWA + Capacitor iOS & Android" },
+              ],
               challenge:
                 "Lifters and coaches rely on scattered spreadsheets and chat threads that break down in gyms with poor cellular reception.",
               solution:
@@ -7157,13 +7527,21 @@
                   desc: "Organizes calorie and macro targets by meal slot and generates a weekly shopping list from assigned nutrition plans.",
                 },
               ],
+              tradeoff:
+                "Chose Astro islands with React and Capacitor over a monolithic SPA so public views ship minimal JavaScript while the workout logger persists sets offline, hashes credentials with Argon2, queries PostgreSQL via Drizzle ORM, and runs post-session analysis via Groq.",
             },
             es: {
               summary:
                 "Plataforma de entrenamiento de hipertrofia y asesoría 1 a 1 para registrar series, RIR/RPE, nutrición y análisis de sesión con IA.",
               role: "Full Stack y Diseño de Producto",
+              ownership: "Individual · End-to-End",
               type: "PWA de Entrenamiento y Coaching",
               status: "En producción",
+              outcomes: [
+                { val: "1,324", label: "Ejercicios en catálogo estructurado" },
+                { val: "Offline-first", label: "Cola local para entrenar sin señal" },
+                { val: "Web + Móvil", label: "Astro PWA + Capacitor iOS y Android" },
+              ],
               challenge:
                 "Atletas y entrenadores dependen de hojas de cálculo dispersas y chats que fallan dentro de gimnasios sin cobertura móvil.",
               solution:
@@ -7186,6 +7564,8 @@
                   desc: "Controla metas calóricas y macros por franja horaria y genera automáticamente la lista de compras semanal.",
                 },
               ],
+              tradeoff:
+                "Elegí islas de Astro con React y Capacitor en lugar de una SPA monolítica para entregar mínimo JavaScript en vistas públicas mientras el logger guarda series sin conexión, protege accesos con Argon2, consulta PostgreSQL con Drizzle ORM y analiza sesiones con Groq.",
             },
           },
           {
@@ -7196,16 +7576,26 @@
             title: "CyraQuiz",
             domain: "cyraquiz-frontend.vercel.app",
             link: "https://cyraquiz-frontend.vercel.app/",
+            repo: null,
             bg: "linear-gradient(135deg, #3B0918, #5A0E24)",
             thumb: `<img src="assets/cyraquiz-logo.png" alt="CYRAQuiz" style="width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box;display:block;" />`,
-            screenshot: "assets/proj-cyraquiz.png",
+            screenshots: [
+              { src: "assets/proj-cyraquiz.png", en: "Overview", es: "Vista general" },
+              { src: "assets/proj-cyraquiz-2.png", en: "Features", es: "Funciones" },
+            ],
             stack: ["React", "Vite", "Node.js", "Socket.IO", "AI Generation"],
             en: {
               summary:
                 "Real-time gamified quiz platform with AI question generation, live PIN rooms, and an educator analytics dashboard.",
               role: "Full Stack & UX/UI",
+              ownership: "Solo · End-to-End",
               type: "Real-Time EdTech App",
               status: "Live in production",
+              outcomes: [
+                { val: "0 accounts", label: "Students join live rooms by PIN" },
+                { val: "Real-time", label: "Socket.IO timers & answer sync" },
+                { val: "AI builder", label: "Automated quiz drafting for teachers" },
+              ],
               challenge:
                 "Teachers spend hours building assessments manually while students need zero-friction mobile access without mandatory accounts or app installs.",
               solution:
@@ -7224,13 +7614,21 @@
                   desc: "Generates structured quiz drafts for teachers to edit, organize, and launch from their dashboard.",
                 },
               ],
+              tradeoff:
+                "Split Vite chunks (react-vendor, socket, Join) and switched from TCP preconnect to dns-prefetch for the Render backend so Safari connection slots never stall while the server wakes from idle.",
             },
             es: {
               summary:
                 "Plataforma de quizzes interactivos en tiempo real con generación mediante IA, salas por PIN y panel de control para docentes.",
               role: "Full Stack y UX/UI",
+              ownership: "Individual · End-to-End",
               type: "Plataforma EdTech en Tiempo Real",
               status: "En producción",
+              outcomes: [
+                { val: "0 cuentas", label: "Acceso estudiantil inmediato por PIN" },
+                { val: "Tiempo real", label: "Temporizadores y respuestas vía Socket.IO" },
+                { val: "IA integrada", label: "Generación asistida para docentes" },
+              ],
               challenge:
                 "Los docentes invierten horas redactando evaluaciones mientras los estudiantes necesitan entrar desde el navegador sin instalaciones ni cuentas previas.",
               solution:
@@ -7249,6 +7647,8 @@
                   desc: "Asiste al docente creando borradores estructurados listos para revisar, ajustar y lanzar en clase.",
                 },
               ],
+              tradeoff:
+                "Dividí el bundle de Vite en chunks dedicados (react-vendor, socket, Join) y usé dns-prefetch en lugar de preconnect TCP hacia Render para evitar que Safari bloquee conexiones mientras el servidor despierta.",
             },
           },
           {
@@ -7259,22 +7659,31 @@
             title: "Portal Universidad",
             domain: "intranet-pi-blond.vercel.app",
             link: "https://intranet-pi-blond.vercel.app/cuentas/login/",
+            repo: "https://github.com/ArielVisuals/Intranet",
             bg: "linear-gradient(135deg, #0b0b0d, #1c1114)",
             thumb: `<svg viewBox="0 0 88 88" width="88" height="88" aria-hidden="true"><rect width="88" height="88" fill="#0b0b0d"/><rect x="10" y="10" width="68" height="68" rx="8" fill="none" stroke="rgba(178,213,229,.18)" stroke-width="1"/><rect x="18" y="20" width="22" height="3" rx="1.5" fill="#d00000"/><text x="18" y="48" font-family="monospace" font-size="16" font-weight="700" fill="#f5f5f5">PU</text><rect x="18" y="57" width="44" height="3" rx="1.5" fill="rgba(245,245,245,.28)"/><rect x="18" y="64" width="30" height="3" rx="1.5" fill="rgba(245,245,245,.16)"/></svg>`,
-            screenshot: "assets/proj-intranet.png",
+            screenshots: [
+              { src: "assets/proj-intranet.png", en: "Login Portal", es: "Acceso" },
+            ],
             stack: [
-              "Django",
+              "Django 5.2",
               "Python",
               "PostgreSQL",
               "Cloudinary",
-              "HTML / CSS",
+              "WhiteNoise",
             ],
             en: {
               summary:
                 "Corporate intranet portal centralizing internal requests, official documents, and institutional announcements behind role-based auth.",
               role: "Full Stack & UI Design",
+              ownership: "Solo · End-to-End",
               type: "Institutional Intranet",
               status: "Live in production",
+              outcomes: [
+                { val: "4 Django apps", label: "cuentas, portal, solicitudes, documentos" },
+                { val: "Django 5.2", label: "Session auth & CSRF protection" },
+                { val: "Serverless-ready", label: "Cloudinary + WhiteNoise asset pipeline" },
+              ],
               challenge:
                 "Internal workflows, policy documents, and campus notices lived across scattered emails and shared folders with no unified entry point.",
               solution:
@@ -7293,13 +7702,21 @@
                   desc: "Serves corporate stylesheets, scripts, and institutional files reliably across serverless deployments.",
                 },
               ],
+              tradeoff:
+                "Modularized domain logic into four Django 5.2 apps (cuentas, portal, solicitudes, documentos) and offloaded static and media storage to WhiteNoise and Cloudinary so server-rendered workflows run reliably on Vercel's read-only serverless filesystem.",
             },
             es: {
               summary:
                 "Portal intranet corporativo para gestionar solicitudes internas, consultar documentos institucionales y centralizar avisos.",
               role: "Full Stack y Diseño UI",
+              ownership: "Individual · End-to-End",
               type: "Intranet Institucional",
               status: "En producción",
+              outcomes: [
+                { val: "4 módulos", label: "cuentas, portal, solicitudes y documentos" },
+                { val: "Django 5.2", label: "Sesiones seguras y protección CSRF" },
+                { val: "Serverless", label: "Archivos servidos con Cloudinary y WhiteNoise" },
+              ],
               challenge:
                 "Las solicitudes internas, documentos oficiales y avisos dependían de correos dispersos y carpetas compartidas sin control centralizado.",
               solution:
@@ -7318,6 +7735,8 @@
                   desc: "Distribuye estilos, scripts y documentos corporativos de forma estable sobre despliegue serverless.",
                 },
               ],
+              tradeoff:
+                "Modularicé el sistema en cuatro apps de Django 5.2 (cuentas, portal, solicitudes y documentos) y delegué estáticos y multimedia a WhiteNoise y Cloudinary para desplegar vistas server-rendered sin fricción en el sistema de archivos inmutable de Vercel.",
             },
           },
         ];
@@ -7403,19 +7822,24 @@
         const pdTitle = document.getElementById("pd-title");
         const pdSummary = document.getElementById("pd-summary");
         const pdLiveLink = document.getElementById("pd-live-link");
+        const pdCodeLink = document.getElementById("pd-code-link");
+        const pdRepoBadge = document.getElementById("pd-repo-badge");
         const pdCopyLink = document.getElementById("pd-copy-link");
         const pdCopyLabel = document.getElementById("pd-copy-label");
         const pdMetaRole = document.getElementById("pd-meta-role");
+        const pdMetaOwnership = document.getElementById("pd-meta-ownership");
         const pdMetaType = document.getElementById("pd-meta-type");
-        const pdMetaYear = document.getElementById("pd-meta-year");
         const pdMetaStatus = document.getElementById("pd-meta-status");
         const pdDomain = document.getElementById("pd-domain");
+        const pdViewTabs = document.getElementById("pd-view-tabs");
         const pdBarLink = document.getElementById("pd-bar-link");
         const pdScreenshot = document.getElementById("pd-screenshot");
         const pdShotFallback = document.getElementById("pd-shot-fallback");
+        const pdOutcomes = document.getElementById("pd-outcomes");
         const pdChallenge = document.getElementById("pd-challenge");
         const pdSolution = document.getElementById("pd-solution");
         const pdHighlightsList = document.getElementById("pd-highlights-list");
+        const pdTradeoff = document.getElementById("pd-tradeoff");
         const pdStackList = document.getElementById("pd-stack-list");
         const pdPrev = document.getElementById("pd-prev");
         const pdNext = document.getElementById("pd-next");
@@ -7423,10 +7847,42 @@
         const pdNextName = document.getElementById("pd-next-name");
 
         let activeProjectIndex = -1;
+        let activeShotIndex = 0;
         let lastTriggerEl = null;
         let copyTimer = null;
 
-        function renderProject(idx) {
+        function applyShot(p, shotIdx, lang) {
+          const shots = p.screenshots || [];
+          const safeIdx = shotIdx >= 0 && shotIdx < shots.length ? shotIdx : 0;
+          activeShotIndex = safeIdx;
+          const shot = shots[safeIdx];
+          if (!shot) return;
+
+          const altLabel = shot[lang] || shot.en || "";
+          pdScreenshot.alt =
+            lang === "es"
+              ? `Captura de ${p.title}: ${altLabel}`
+              : `${p.title} interface screenshot: ${altLabel}`;
+          pdScreenshot.style.opacity = REDUCED_MOTION ? "1" : "0.4";
+          pdScreenshot.src = shot.src;
+          pdScreenshot.onerror = () => {
+            pdScreenshot.style.display = "none";
+            pdShotFallback.hidden = false;
+          };
+          pdScreenshot.onload = () => {
+            pdScreenshot.style.display = "block";
+            pdShotFallback.hidden = true;
+            pdScreenshot.style.opacity = "1";
+          };
+
+          if (pdViewTabs) {
+            pdViewTabs.querySelectorAll(".pd-view-tab").forEach((tab, i) => {
+              tab.setAttribute("aria-selected", String(i === safeIdx));
+            });
+          }
+        }
+
+        function renderProject(idx, preserveShot = false) {
           const p = PROJECTS[idx];
           if (!p) return;
           const lang = getLang();
@@ -7449,28 +7905,60 @@
           pdBarLink.href = p.link;
           pdDomain.textContent = p.domain;
 
+          if (p.repo) {
+            pdCodeLink.href = p.repo;
+            pdCodeLink.hidden = false;
+            pdRepoBadge.hidden = true;
+          } else {
+            pdCodeLink.hidden = true;
+            pdRepoBadge.hidden = false;
+          }
+
           pdMetaRole.textContent = copy.role;
+          pdMetaOwnership.textContent = copy.ownership;
           pdMetaType.textContent = copy.type;
-          pdMetaYear.textContent = p.year;
           pdMetaStatus.textContent = copy.status;
 
           pdShotFallback.hidden = true;
           pdShotFallback.style.background = p.bg;
           pdShotFallback.innerHTML = `<div style="width:96px;height:96px;">${p.thumb}</div>`;
           pdScreenshot.style.display = "block";
-          pdScreenshot.alt =
-            lang === "es"
-              ? `Captura de pantalla de ${p.title}`
-              : `${p.title} interface screenshot`;
-          pdScreenshot.src = p.screenshot;
-          pdScreenshot.onerror = () => {
-            pdScreenshot.style.display = "none";
-            pdShotFallback.hidden = false;
-          };
-          pdScreenshot.onload = () => {
-            pdScreenshot.style.display = "block";
-            pdShotFallback.hidden = true;
-          };
+
+          const shots = p.screenshots || [];
+          const nextShotIdx = preserveShot
+            ? Math.min(activeShotIndex, Math.max(0, shots.length - 1))
+            : 0;
+          if (shots.length > 1) {
+            pdViewTabs.hidden = false;
+            pdViewTabs.innerHTML = shots
+              .map(
+                (s, i) =>
+                  `<button type="button" class="pd-view-tab" role="tab" aria-selected="${String(
+                    i === nextShotIdx
+                  )}" data-shot="${i}">${s[lang] || s.en}</button>`
+              )
+              .join("");
+            pdViewTabs.querySelectorAll(".pd-view-tab").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const sIdx = parseInt(btn.dataset.shot, 10);
+                if (!Number.isNaN(sIdx)) applyShot(p, sIdx, getLang());
+              });
+            });
+          } else {
+            pdViewTabs.hidden = true;
+            pdViewTabs.innerHTML = "";
+          }
+          applyShot(p, nextShotIdx, lang);
+
+          pdOutcomes.innerHTML = (copy.outcomes || [])
+            .map(
+              (o) => `
+              <div class="pd-outcome-cell">
+                <div class="pd-outcome-val">${o.val}</div>
+                <div class="pd-outcome-lbl">${o.label}</div>
+              </div>`
+            )
+            .join("");
 
           pdChallenge.textContent = copy.challenge;
           pdSolution.textContent = copy.solution;
@@ -7487,6 +7975,8 @@
               </li>`
             )
             .join("");
+
+          pdTradeoff.textContent = copy.tradeoff || "";
 
           pdStackList.innerHTML = p.stack
             .map((tech) => `<span class="pd-stack-pill">${tech}</span>`)
@@ -7598,7 +8088,7 @@
 
         window.__refreshProjectDrawer = function () {
           if (activeProjectIndex >= 0 && drawer.classList.contains("open")) {
-            renderProject(activeProjectIndex);
+            renderProject(activeProjectIndex, true);
           }
         };
 
@@ -7951,12 +8441,15 @@
           navProcess: "Process",
           navStack: "Stack",
           navContact: "Contact",
+          navCv: "CV ↓",
           navHire: "Hire me ↗",
           heroEye: "FULL STACK DEVELOPER · UX/UI · TELEMATIC ENGINEER",
           heroTag:
             "Engineering interfaces at the intersection<br />of code precision and visual intelligence.",
           heroBtn: "View Work <span>→</span>",
           heroTalk: "Let's talk ↗",
+          heroAvail: "CDMX · Open to Full-time & Remote",
+          heroCv: "Resume PDF ↓",
           heroScroll: "SCROLL",
           aboutEye: "01 / ABOUT",
           aboutTitle:
@@ -7965,6 +8458,7 @@
             "I'm a Telematic Engineer with a drive for building digital experiences that are technically precise and visually compelling. I bridge the gap between systems thinking and human-centered design.",
           aboutQuote:
             '"The best interface is the one that disappears — leaving only the experience."',
+          aboutCertsLbl: "CREDENTIALS",
           manifesto:
             '<span class="mf-w mf-hl">Obsession</span> <span class="mf-w">is</span> <span class="mf-w">the</span> <span class="mf-w">method.</span> <span class="mf-w">Every</span> <span class="mf-w">product</span> <span class="mf-w">I</span> <span class="mf-w">build</span> <span class="mf-w">is</span> <span class="mf-w">made</span> <span class="mf-w">to</span> <span class="mf-w mf-hl">connect</span> <span class="mf-w">people,</span> <span class="mf-w">code</span> <span class="mf-w">and</span> <span class="mf-w">purpose</span> <span class="mf-w">in</span> <span class="mf-w">the</span> <span class="mf-w">same</span> <span class="mf-w mf-hl">motion.</span>',
           jr1Desc:
@@ -7974,22 +8468,26 @@
           jr3Title: "Freelance",
           jr3Sub: "Web design & brand identity",
           jr3Desc:
-            "A year shipping websites and brand identities for clients: naming, visual systems and the sites to carry them.",
+            "Over a year delivering websites, landing pages, and brand identity systems for international clients across retail, restaurant, and tech sectors.",
           jr4Desc:
-            "Nine months building interfaces and product experiences: from wireframe to production frontend.",
+            "Led responsive frontend layout in React, built scalable Figma design systems, and partnered with backend teams on REST API integrations.",
           workEye: "02 / WORK",
           workTitle: "Selected<br /><span class='tg'>projects</span>",
           workCount: "04 projects",
           pdLiveSite: "Visit live site",
+          pdCode: "View code",
+          pdPrivateRepo: "Private repo",
           pdCopyLink: "Copy project link",
           pdCopied: "Link copied",
           pdRole: "Role",
+          pdOwnership: "Ownership",
           pdType: "Type",
           pdYear: "Year",
           pdStatus: "Status",
           pdChallenge: "The challenge",
           pdSolution: "The solution",
           pdHighlights: "Engineering & UX highlights",
+          pdTradeoff: "Key technical decision",
           pdStack: "Tech stack",
           pdPrev: "← Previous",
           pdNext: "Next →",
@@ -8013,6 +8511,9 @@
           contactTitle: "Let's build<br /><span class='tg'>something.</span>",
           contactDesc:
             "Open to freelance projects, full-time roles, and collaborations that push the boundary of what's possible on the web.",
+          contactAvail:
+            "CDMX, Mexico · Open to full-time, remote & freelance roles",
+          contactCv: "Resume PDF",
           contactName: "Your name",
           contactEmail: "Your email",
           contactMsg: "Tell me about your project...",
@@ -8025,12 +8526,15 @@
           navProcess: "Proceso",
           navStack: "Stack",
           navContact: "Contacto",
+          navCv: "CV ↓",
           navHire: "Contrátame ↗",
           heroEye: "DESARROLLADOR FULL STACK · UX/UI · INGENIERO TELEMÁTICO",
           heroTag:
             "Creando interfaces en la intersección<br />de la precisión del código y la inteligencia visual.",
           heroBtn: "Ver Proyectos <span>→</span>",
           heroTalk: "Hablemos ↗",
+          heroAvail: "CDMX · Disponible Tiempo Completo y Remoto",
+          heroCv: "CV en PDF ↓",
           heroScroll: "SCROLL",
           aboutEye: "01 / SOBRE MÍ",
           aboutTitle:
@@ -8039,6 +8543,7 @@
             "Soy Ingeniero Telemático con pasión por crear experiencias digitales que sean técnicamente precisas y visualmente atractivas. Conecto el pensamiento sistémico con el diseño centrado en el usuario.",
           aboutQuote:
             '"La mejor interfaz es la que desaparece — dejando solo la experiencia."',
+          aboutCertsLbl: "CERTIFICACIONES",
           manifesto:
             '<span class="mf-w mf-hl">La obsesión</span> <span class="mf-w">es</span> <span class="mf-w">el</span> <span class="mf-w">método.</span> <span class="mf-w">Cada</span> <span class="mf-w">producto</span> <span class="mf-w">que</span> <span class="mf-w">creo</span> <span class="mf-w">está</span> <span class="mf-w">hecho</span> <span class="mf-w">para</span> <span class="mf-w mf-hl">conectar</span> <span class="mf-w">personas,</span> <span class="mf-w">código</span> <span class="mf-w">y</span> <span class="mf-w">propósito</span> <span class="mf-w">en</span> <span class="mf-w">un</span> <span class="mf-w">mismo</span> <span class="mf-w mf-hl">movimiento.</span>',
           jr1Desc:
@@ -8048,22 +8553,26 @@
           jr3Title: "Independiente",
           jr3Sub: "Diseño web e identidad de marca",
           jr3Desc:
-            "Un año creando sitios web e identidades de marca para clientes: naming, sistemas visuales y los sitios para llevarlos a cabo.",
+            "Más de un año desarrollando sitios web, landing pages y sistemas de identidad visual para clientes internacionales en sectores restaurantero, retail y tech.",
           jr4Desc:
-            "Nueve meses construyendo interfaces y experiencias de producto: desde wireframes hasta frontend en producción.",
+            "Lideré maquetación responsiva en React, sistemas de diseño en Figma y colaboración con equipos de backend para integrar APIs REST.",
           workEye: "02 / PROYECTOS",
           workTitle: "Proyectos<br /><span class='tg'>destacados</span>",
           workCount: "04 proyectos",
           pdLiveSite: "Ver sitio en vivo",
+          pdCode: "Ver código",
+          pdPrivateRepo: "Repo privado",
           pdCopyLink: "Copiar enlace",
           pdCopied: "Enlace copiado",
           pdRole: "Rol",
+          pdOwnership: "Autoría",
           pdType: "Tipo",
           pdYear: "Año",
           pdStatus: "Estado",
           pdChallenge: "El reto",
           pdSolution: "La solución",
           pdHighlights: "Decisiones técnicas y de UX",
+          pdTradeoff: "Decisión técnica clave",
           pdStack: "Stack tecnológico",
           pdPrev: "← Anterior",
           pdNext: "Siguiente →",
@@ -8088,6 +8597,9 @@
           contactTitle: "Construyamos<br /><span class='tg'>algo.</span>",
           contactDesc:
             "Abierto a proyectos independientes, roles a tiempo completo y colaboraciones que empujen los límites de lo posible en la web.",
+          contactAvail:
+            "CDMX, México · Disponible tiempo completo, remoto o freelance",
+          contactCv: "CV en PDF",
           contactName: "Tu nombre",
           contactEmail: "Tu correo",
           contactMsg: "Cuéntame sobre tu proyecto...",
@@ -8114,6 +8626,8 @@
           navLinks[3].innerText = t.navStack;
           navLinks[4].innerText = t.navContact;
         }
+        const navCvBtn = document.getElementById("nav-cv-btn");
+        if (navCvBtn) navCvBtn.innerText = t.navCv;
         const hireBtn = document.getElementById("nav-hire-btn");
         if (hireBtn) hireBtn.innerText = t.navHire;
 
@@ -8129,6 +8643,8 @@
         }
         const mobHire = document.querySelector("#mobile-nav-drawer .mob-hire");
         if (mobHire) mobHire.innerText = t.navHire;
+        const mobCv = document.getElementById("mob-cv-link");
+        if (mobCv) mobCv.innerText = t.navCv;
 
         // Hero
         const eyeSpan = document.querySelector("#h-eye span:last-child");
@@ -8139,6 +8655,10 @@
         if (hBtnWork) hBtnWork.innerHTML = t.heroBtn;
         const hTalk = document.querySelector("#h-cta a");
         if (hTalk) hTalk.innerText = t.heroTalk;
+        const hAvailTxt = document.getElementById("h-avail-txt");
+        if (hAvailTxt) hAvailTxt.innerText = t.heroAvail;
+        const hCvLink = document.getElementById("h-cv-link");
+        if (hCvLink) hCvLink.innerText = t.heroCv;
         const hScroll = document.querySelector("#h-scroll span");
         if (hScroll) hScroll.innerText = t.heroScroll;
 
@@ -8153,6 +8673,8 @@
         if (aboutDesc) aboutDesc.innerText = t.aboutDesc;
         const aboutQuote = document.querySelector("#about-txt blockquote p");
         if (aboutQuote) aboutQuote.innerText = t.aboutQuote;
+        const aboutCertsLbl = document.getElementById("about-certs-lbl");
+        if (aboutCertsLbl) aboutCertsLbl.innerText = t.aboutCertsLbl;
 
         // Manifesto
         const mfText = document.getElementById("manifesto-text");
@@ -8195,14 +8717,17 @@
           if (el && val !== undefined) el.textContent = val;
         };
         setTxt("pd-live-label", t.pdLiveSite);
+        setTxt("pd-code-label", t.pdCode);
+        setTxt("pd-repo-badge", t.pdPrivateRepo);
         setTxt("pd-copy-label", t.pdCopyLink);
         setTxt("pd-lbl-role", t.pdRole);
+        setTxt("pd-lbl-ownership", t.pdOwnership);
         setTxt("pd-lbl-type", t.pdType);
-        setTxt("pd-lbl-year", t.pdYear);
         setTxt("pd-lbl-status", t.pdStatus);
         setTxt("pd-lbl-challenge", t.pdChallenge);
         setTxt("pd-lbl-solution", t.pdSolution);
         setTxt("pd-lbl-highlights", t.pdHighlights);
+        setTxt("pd-lbl-tradeoff", t.pdTradeoff);
         setTxt("pd-lbl-stack", t.pdStack);
         setTxt("pd-lbl-prev", t.pdPrev);
         setTxt("pd-lbl-next", t.pdNext);
@@ -8253,6 +8778,8 @@
           const cDesc = cntInner.querySelector(".card-glass p");
           if (cDesc) cDesc.innerText = t.contactDesc;
         }
+        setTxt("contact-avail", t.contactAvail);
+        setTxt("contact-cv-lbl", t.contactCv);
 
         // Contact Form placeholders
         const form = document.getElementById("contact-form");
