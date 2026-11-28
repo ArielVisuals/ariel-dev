@@ -1144,6 +1144,570 @@
           ) !important;
         }
       }
+
+      /* ═══ PROJECT CASE STUDY DRAWER ═════════════════════════ */
+      .proj-row:focus-visible {
+        outline: 2px solid #c6ff34;
+        outline-offset: 6px;
+        border-radius: 4px;
+      }
+
+      #proj-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 600;
+        background: rgba(2, 2, 2, 0.74);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #proj-drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      #proj-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(760px, 74vw);
+        max-width: 100vw;
+        z-index: 601;
+        background: #070708;
+        border-left: 1px solid rgba(178, 213, 229, 0.14);
+        box-shadow: -24px 0 64px rgba(0, 0, 0, 0.78);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1),
+          visibility 0ms linear 280ms;
+      }
+      #proj-drawer.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1),
+          visibility 0ms linear 0ms;
+      }
+      #proj-drawer:focus {
+        outline: none;
+      }
+      #proj-drawer button,
+      #proj-drawer a {
+        cursor: none;
+      }
+
+      .pd-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 36px;
+        border-bottom: 1px solid rgba(178, 213, 229, 0.1);
+        background: rgba(7, 7, 8, 0.94);
+        flex-shrink: 0;
+      }
+      .pd-kicker {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+        color: rgba(245, 245, 245, 0.72);
+        text-transform: uppercase;
+      }
+      .pd-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c6ff34;
+        flex-shrink: 0;
+      }
+      .pd-sep {
+        color: rgba(178, 213, 229, 0.35);
+      }
+      .pd-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pd-esc-hint {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+        color: rgba(245, 245, 245, 0.45);
+        border: 1px solid rgba(178, 213, 229, 0.14);
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .pd-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(178, 213, 229, 0.18);
+        background: rgba(245, 245, 245, 0.03);
+        color: rgba(245, 245, 245, 0.8);
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 180ms ease-out, color 180ms ease-out,
+          background-color 180ms ease-out, transform 140ms ease-out;
+      }
+      .pd-close:active {
+        transform: scale(0.95);
+      }
+
+      #pd-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 36px 36px 48px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(198, 255, 52, 0.45) transparent;
+      }
+      #pd-scroll::-webkit-scrollbar {
+        width: 3px;
+      }
+      #pd-scroll::-webkit-scrollbar-thumb {
+        background: rgba(198, 255, 52, 0.45);
+      }
+      #pd-content {
+        transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+          transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+          filter 220ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #pd-content.pd-switching {
+        opacity: 0.35;
+        transform: translateY(6px);
+        filter: blur(2px);
+      }
+
+      .pd-hero {
+        margin-bottom: 28px;
+      }
+      .pd-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .pd-logo-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgba(178, 213, 229, 0.16);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .pd-year-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        color: rgba(178, 213, 229, 0.78);
+        border: 1px solid rgba(178, 213, 229, 0.16);
+        padding: 4px 10px;
+        border-radius: 100px;
+      }
+      .pd-title {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.85rem, 3.3vw, 2.7rem);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: #f5f5f5;
+        text-wrap: balance;
+        margin-bottom: 14px;
+      }
+      .pd-summary {
+        font-family: "Sora", sans-serif;
+        font-size: 0.94rem;
+        line-height: 1.7;
+        color: rgba(245, 245, 245, 0.78);
+        max-width: 60ch;
+        text-wrap: pretty;
+        margin-bottom: 24px;
+      }
+      .pd-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+      .pd-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #c6ff34;
+        color: #020202;
+        text-decoration: none;
+        font-family: "Sora", sans-serif;
+        font-weight: 600;
+        font-size: 0.82rem;
+        padding: 12px 22px;
+        border-radius: 100px;
+        transition: transform 140ms ease-out, box-shadow 200ms ease-out,
+          background-color 180ms ease-out;
+      }
+      .pd-btn-primary:active {
+        transform: scale(0.97);
+      }
+      .pd-btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(245, 245, 245, 0.04);
+        color: rgba(245, 245, 245, 0.85);
+        border: 1px solid rgba(178, 213, 229, 0.2);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        padding: 12px 18px;
+        border-radius: 100px;
+        transition: transform 140ms ease-out, border-color 180ms ease-out,
+          color 180ms ease-out, background-color 180ms ease-out;
+      }
+      .pd-btn-ghost:active {
+        transform: scale(0.97);
+      }
+      .pd-btn-ghost.copied {
+        color: #c6ff34;
+        border-color: rgba(198, 255, 52, 0.45);
+        background: rgba(198, 255, 52, 0.07);
+      }
+
+      .pd-meta {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid rgba(178, 213, 229, 0.1);
+        border-bottom: 1px solid rgba(178, 213, 229, 0.1);
+        margin-bottom: 28px;
+      }
+      .pd-meta-cell dt {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(178, 213, 229, 0.75);
+        margin-bottom: 6px;
+      }
+      .pd-meta-cell dd {
+        font-family: "Sora", sans-serif;
+        font-size: 0.8rem;
+        color: #f5f5f5;
+        line-height: 1.4;
+      }
+      .pd-status-val {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .pd-live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c6ff34;
+        flex-shrink: 0;
+      }
+
+      .pd-visual {
+        margin-bottom: 32px;
+        border: 1px solid rgba(178, 213, 229, 0.14);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0d0d0f;
+      }
+      .pd-browser-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: rgba(245, 245, 245, 0.03);
+        border-bottom: 1px solid rgba(178, 213, 229, 0.1);
+      }
+      .pd-browser-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .pd-browser-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(245, 245, 245, 0.16);
+      }
+      .pd-domain {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: rgba(245, 245, 245, 0.62);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pd-bar-ext {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        color: rgba(178, 213, 229, 0.75);
+        text-decoration: none;
+        padding: 2px 6px;
+        border-radius: 4px;
+        transition: color 180ms ease-out;
+      }
+      .pd-shot-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: #050506;
+        overflow: hidden;
+      }
+      .pd-shot-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+      .pd-shot-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+      }
+      .pd-shot-fallback[hidden] {
+        display: none;
+      }
+
+      .pd-section-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #b2d5e5;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      .pd-narrative {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .pd-narr-block {
+        background: rgba(245, 245, 245, 0.025);
+        border: 1px solid rgba(178, 213, 229, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .pd-prose {
+        font-family: "Sora", sans-serif;
+        font-size: 0.84rem;
+        line-height: 1.72;
+        color: rgba(245, 245, 245, 0.8);
+        text-wrap: pretty;
+      }
+
+      .pd-highlights {
+        margin-bottom: 32px;
+      }
+      .pd-hl-list {
+        list-style: none;
+        border-top: 1px solid rgba(178, 213, 229, 0.1);
+      }
+      .pd-hl-item {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(178, 213, 229, 0.1);
+        align-items: baseline;
+      }
+      .pd-hl-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        color: #c6ff34;
+        letter-spacing: 0.08em;
+      }
+      .pd-hl-title {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #f5f5f5;
+        margin-bottom: 4px;
+      }
+      .pd-hl-desc {
+        font-family: "Sora", sans-serif;
+        font-size: 0.81rem;
+        line-height: 1.66;
+        color: rgba(245, 245, 245, 0.74);
+        text-wrap: pretty;
+      }
+
+      .pd-stack-section {
+        margin-bottom: 36px;
+      }
+      .pd-stack-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pd-stack-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+        color: rgba(245, 245, 245, 0.84);
+        background: rgba(178, 213, 229, 0.06);
+        border: 1px solid rgba(178, 213, 229, 0.16);
+        padding: 6px 14px;
+        border-radius: 100px;
+      }
+
+      .pd-footer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(178, 213, 229, 0.12);
+      }
+      .pd-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        background: rgba(245, 245, 245, 0.025);
+        border: 1px solid rgba(178, 213, 229, 0.14);
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: left;
+        transition: border-color 180ms ease-out, background-color 180ms ease-out,
+          transform 140ms ease-out;
+      }
+      .pd-nav-btn.pd-nav-next {
+        align-items: flex-end;
+        text-align: right;
+      }
+      .pd-nav-btn:active {
+        transform: scale(0.98);
+      }
+      .pd-nav-dir {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(178, 213, 229, 0.78);
+      }
+      .pd-nav-name {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #f5f5f5;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .pd-close:hover {
+          color: #c6ff34;
+          border-color: rgba(198, 255, 52, 0.45);
+          background: rgba(198, 255, 52, 0.08);
+        }
+        .pd-btn-primary:hover {
+          box-shadow: 0 0 24px rgba(198, 255, 52, 0.28);
+        }
+        .pd-btn-ghost:hover {
+          color: #c6ff34;
+          border-color: rgba(198, 255, 52, 0.4);
+          background: rgba(198, 255, 52, 0.06);
+        }
+        .pd-bar-ext:hover {
+          color: #c6ff34;
+        }
+        .pd-nav-btn:hover {
+          border-color: rgba(198, 255, 52, 0.35);
+          background: rgba(198, 255, 52, 0.05);
+        }
+      }
+
+      @media (hover: none), (pointer: coarse) {
+        .proj-row,
+        #proj-drawer button,
+        #proj-drawer a {
+          cursor: pointer !important;
+        }
+      }
+
+      @media (max-width: 900px) {
+        #proj-drawer {
+          width: min(680px, 92vw);
+        }
+      }
+
+      @media (max-width: 640px) {
+        #proj-drawer {
+          width: 100vw;
+          border-left: none;
+          transform: translateY(100%);
+        }
+        #proj-drawer.open {
+          transform: translateY(0);
+        }
+        .pd-topbar {
+          padding: 14px 20px;
+        }
+        .pd-esc-hint {
+          display: none;
+        }
+        .pd-close {
+          width: 44px;
+          height: 44px;
+        }
+        #pd-scroll {
+          padding: 24px 20px 36px;
+        }
+        .pd-meta {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px 16px;
+        }
+        .pd-narrative {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .pd-footer {
+          grid-template-columns: 1fr;
+        }
+        .pd-nav-btn.pd-nav-next {
+          align-items: flex-start;
+          text-align: left;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #proj-drawer,
+        #proj-drawer-backdrop,
+        #pd-content {
+          transition: none !important;
+        }
+        #proj-drawer {
+          transform: none !important;
+          opacity: 0;
+        }
+        #proj-drawer.open {
+          opacity: 1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2380,7 +2944,7 @@
               letter-spacing: 0.12em;
               color: rgba(245, 245, 245, 0.5);
             "
-            >03 projects</span
+            >04 projects</span
           >
         </div>
 
@@ -2389,7 +2953,11 @@
           <div
             class="proj-row"
             data-index="0"
-            onclick="window.open('https://mind-app-omega.vercel.app/', '_blank')"
+            data-slug="mind-app"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-label="Open case study for Mind App"
             style="
               display: flex;
               align-items: center;
@@ -2463,7 +3031,11 @@
           <div
             class="proj-row"
             data-index="1"
-            onclick="window.open('https://forja-hypertrophy.vercel.app/', '_blank')"
+            data-slug="forja"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-label="Open case study for Forja — Hypertrophy App"
             style="
               display: flex;
               align-items: center;
@@ -2537,14 +3109,17 @@
           <div
             class="proj-row"
             data-index="2"
-            onclick="window.open('https://cyraquiz-frontend.vercel.app/', '_blank')"
+            data-slug="cyraquiz"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-label="Open case study for CyraQuiz"
             style="
               display: flex;
               align-items: center;
               justify-content: space-between;
               padding: 28px 0;
               border-top: 1px solid rgba(178, 213, 229, 0.08);
-              border-bottom: 1px solid rgba(178, 213, 229, 0.08);
               cursor: none;
               transition: border-color 0.3s;
             "
@@ -2608,82 +3183,86 @@
               >
             </div>
           </div>
+
+          <div
+            class="proj-row"
+            data-index="3"
+            data-slug="portal-universidad"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-label="Open case study for Portal Universidad"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 28px 0;
+              border-top: 1px solid rgba(178, 213, 229, 0.08);
+              border-bottom: 1px solid rgba(178, 213, 229, 0.08);
+              cursor: none;
+              transition: border-color 0.3s;
+            "
+          >
+            <div style="display: flex; align-items: baseline; gap: 24px">
+              <span
+                class="proj-num"
+                style="
+                  font-family: 'JetBrains Mono', monospace;
+                  font-size: 0.62rem;
+                  color: rgba(245, 245, 245, 0.5);
+                  transition: color 0.3s;
+                "
+                >04</span
+              >
+              <h3
+                class="proj-title"
+                style="
+                  font-family: 'Bricolage Grotesque', sans-serif;
+                  font-size: clamp(1.8rem, 3.5vw, 3rem);
+                  font-weight: 800;
+                  letter-spacing: -0.025em;
+                  color: rgba(245, 245, 245, 0.55);
+                  transition: color 0.35s, letter-spacing 0.35s;
+                "
+              >
+                Portal Universidad
+              </h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 24px">
+              <span
+                style="
+                  font-family: 'JetBrains Mono', monospace;
+                  font-size: 0.6rem;
+                  letter-spacing: 0.14em;
+                  color: #b2d5e5;
+                  opacity: 0;
+                  transition: opacity 0.3s;
+                "
+                class="proj-cat"
+                >FULLSTACK</span
+              >
+              <span
+                style="
+                  font-family: 'JetBrains Mono', monospace;
+                  font-size: 0.6rem;
+                  color: rgba(245, 245, 245, 0.5);
+                "
+                >2025</span
+              >
+              <span
+                class="proj-arrow"
+                aria-hidden="true"
+                style="
+                  font-size: 1.1rem;
+                  color: rgba(245, 245, 245, 0.5);
+                  transition: transform 0.35s, color 0.3s;
+                  display: inline-block;
+                "
+                >↗</span
+              >
+            </div>
+          </div>
         </div>
-        <div
-        class="proj-row"
-        data-index="2"
-        onclick="window.open('https://intranet-pi-blond.vercel.app/cuentas/login/', '_blank')"
-        style="
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 28px 0;
-          border-top: 1px solid rgba(178, 213, 229, 0.08);
-          border-bottom: 1px solid rgba(178, 213, 229, 0.08);
-          cursor: none;
-          transition: border-color 0.3s;
-        "
-      >
-        <div style="display: flex; align-items: baseline; gap: 24px">
-          <span
-            class="proj-num"
-            style="
-              font-family: 'JetBrains Mono', monospace;
-              font-size: 0.62rem;
-              color: rgba(245, 245, 245, 0.5);
-              transition: color 0.3s;
-            "
-            >04</span
-          >
-          <h3
-            class="proj-title"
-            style="
-              font-family: 'Bricolage Grotesque', sans-serif;
-              font-size: clamp(1.8rem, 3.5vw, 3rem);
-              font-weight: 800;
-              letter-spacing: -0.025em;
-              color: rgba(245, 245, 245, 0.55);
-              transition: color 0.35s, letter-spacing 0.35s;
-            "
-          >
-            Intranet
-          </h3>
-        </div>
-        <div style="display: flex; align-items: center; gap: 24px">
-          <span
-            style="
-              font-family: 'JetBrains Mono', monospace;
-              font-size: 0.6rem;
-              letter-spacing: 0.14em;
-              color: #c6ff34;
-              opacity: 0;
-              transition: opacity 0.3s;
-            "
-            class="proj-cat"
-            >FULLSTACK</span
-          >
-          <span
-            style="
-              font-family: 'JetBrains Mono', monospace;
-              font-size: 0.6rem;
-              color: rgba(245, 245, 245, 0.5);
-            "
-            >2025</span
-          >
-          <span
-            class="proj-arrow"
-            aria-hidden="true"
-            style="
-              font-size: 1.1rem;
-              color: rgba(245, 245, 245, 0.5);
-              transition: transform 0.35s, color 0.3s;
-              display: inline-block;
-            "
-            >↗</span
-          >
-        </div>
-      </div>
-    </div>
 
         <!-- Floating preview card (follows cursor) -->
         <div
@@ -5372,6 +5951,149 @@
       >
     </footer>
 
+    <!-- ══════════ PROJECT CASE STUDY DRAWER ══════════ -->
+    <div id="proj-drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      id="proj-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pd-title"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <div class="pd-topbar">
+        <div class="pd-kicker">
+          <span class="pd-dot" id="pd-dot" aria-hidden="true"></span>
+          <span id="pd-index">01 / 04</span>
+          <span class="pd-sep" aria-hidden="true">·</span>
+          <span id="pd-cat">FULLSTACK</span>
+        </div>
+        <div class="pd-top-actions">
+          <span class="pd-esc-hint" aria-hidden="true">ESC</span>
+          <button
+            type="button"
+            id="pd-close"
+            class="pd-close"
+            aria-label="Close project details"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="pd-scroll" data-lenis-prevent>
+        <div id="pd-content">
+          <header class="pd-hero">
+            <div class="pd-brand-row">
+              <div id="pd-logo-badge" class="pd-logo-badge"></div>
+              <span id="pd-year" class="pd-year-tag">2025</span>
+            </div>
+            <h2 id="pd-title" class="pd-title"></h2>
+            <p id="pd-summary" class="pd-summary"></p>
+            <div class="pd-actions">
+              <a
+                id="pd-live-link"
+                class="pd-btn-primary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="pd-live-label">Visit live site</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" id="pd-copy-link" class="pd-btn-ghost">
+                <span id="pd-copy-label">Copy project link</span>
+              </button>
+            </div>
+          </header>
+
+          <dl class="pd-meta">
+            <div class="pd-meta-cell">
+              <dt id="pd-lbl-role">Role</dt>
+              <dd id="pd-meta-role"></dd>
+            </div>
+            <div class="pd-meta-cell">
+              <dt id="pd-lbl-type">Type</dt>
+              <dd id="pd-meta-type"></dd>
+            </div>
+            <div class="pd-meta-cell">
+              <dt id="pd-lbl-year">Year</dt>
+              <dd id="pd-meta-year"></dd>
+            </div>
+            <div class="pd-meta-cell">
+              <dt id="pd-lbl-status">Status</dt>
+              <dd class="pd-status-val">
+                <span class="pd-live-dot" aria-hidden="true"></span>
+                <span id="pd-meta-status"></span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="pd-visual">
+            <div class="pd-browser-bar">
+              <div class="pd-browser-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span id="pd-domain" class="pd-domain"></span>
+              <a
+                id="pd-bar-link"
+                class="pd-bar-ext"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open live site in new tab"
+                >↗</a
+              >
+            </div>
+            <div class="pd-shot-frame" id="pd-shot-frame">
+              <img
+                id="pd-screenshot"
+                src=""
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="pd-shot-fallback" id="pd-shot-fallback" hidden></div>
+            </div>
+          </figure>
+
+          <div class="pd-narrative">
+            <section class="pd-narr-block">
+              <h3 id="pd-lbl-challenge" class="pd-section-kicker">The challenge</h3>
+              <p id="pd-challenge" class="pd-prose"></p>
+            </section>
+            <section class="pd-narr-block">
+              <h3 id="pd-lbl-solution" class="pd-section-kicker">The solution</h3>
+              <p id="pd-solution" class="pd-prose"></p>
+            </section>
+          </div>
+
+          <section class="pd-highlights">
+            <h3 id="pd-lbl-highlights" class="pd-section-kicker">
+              Engineering &amp; UX highlights
+            </h3>
+            <ol id="pd-highlights-list" class="pd-hl-list"></ol>
+          </section>
+
+          <section class="pd-stack-section">
+            <h3 id="pd-lbl-stack" class="pd-section-kicker">Tech stack</h3>
+            <div id="pd-stack-list" class="pd-stack-list"></div>
+          </section>
+
+          <nav class="pd-footer" aria-label="Project navigation">
+            <button type="button" id="pd-prev" class="pd-nav-btn">
+              <span class="pd-nav-dir" id="pd-lbl-prev">← Previous</span>
+              <span class="pd-nav-name" id="pd-prev-name"></span>
+            </button>
+            <button type="button" id="pd-next" class="pd-nav-btn pd-nav-next">
+              <span class="pd-nav-dir" id="pd-lbl-next">Next →</span>
+              <span class="pd-nav-name" id="pd-next-name"></span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
     <script>
       // Respected by every JS-driven animation below (CSS ones are handled in the stylesheet)
       const REDUCED_MOTION = window.matchMedia(
@@ -5435,8 +6157,10 @@
           dot.style.top = my + "px";
           if (rafId === null) rafId = requestAnimationFrame(tick);
         });
-        document.querySelectorAll("a,button,[data-magnetic]").forEach((el) => {
-          el.addEventListener("mouseenter", () => {
+        document
+          .querySelectorAll("a,button,[data-magnetic],.proj-row")
+          .forEach((el) => {
+            el.addEventListener("mouseenter", () => {
             dot.style.width = "4px";
             dot.style.height = "4px";
             ring.style.width = "52px";
@@ -6321,42 +7045,288 @@
           });
         });
 
-      // ── PROJECT LIST HOVER ─────────────────────────────
-      // Waits for DOMContentLoaded because the hover animations need GSAP (deferred)
-      document.addEventListener("DOMContentLoaded", function () {
-        if (typeof gsap === "undefined" || REDUCED_MOTION) return;
-        const projects = [
+      // ── PROJECT DATA, HOVER PREVIEW & CASE STUDY DRAWER ──
+      (function () {
+        const PROJECTS = [
           {
+            slug: "mind-app",
             cat: "FULLSTACK",
             catColor: "#C6FF34",
+            year: "2025",
             title: "Mind App",
-            desc: "Productivity system unifying tasks, habits, and 12-week goals with wellbeing metrics.",
-            tags: ["React", "Node.js", "PostgreSQL"],
+            domain: "mind-app-omega.vercel.app",
+            link: "https://mind-app-omega.vercel.app/",
             bg: "linear-gradient(135deg, #0e122b, #191c3d)",
             thumb: `<img src="assets/mind-logo.png" alt="Mind App" style="width:100%;height:100%;object-fit:contain;padding:8px;display:block;" />`,
-            link: "https://mind-app-omega.vercel.app/",
+            screenshot: "assets/proj-mind.png",
+            stack: ["React", "Node.js", "PostgreSQL", "REST API", "PWA"],
+            en: {
+              summary:
+                "Productivity workspace unifying daily tasks, habit streaks, 12-week goals, and wellbeing check-ins in one platform.",
+              role: "Full Stack & UX/UI",
+              type: "Productivity Web App",
+              status: "Live in production",
+              challenge:
+                "People split tasks, habits, and quarterly goals across disconnected apps, losing sight of how daily execution shapes long-term progress and personal wellbeing.",
+              solution:
+                "Built a unified React SPA backed by Node.js and PostgreSQL that connects daily execution, habit consistency, and 12-week goal milestones inside a single focused interface.",
+              highlights: [
+                {
+                  title: "12-Week Goal Architecture",
+                  desc: "Breaks quarterly objectives into weekly execution blocks linked directly to daily tasks and recurring habits.",
+                },
+                {
+                  title: "Wellbeing & Habit Telemetry",
+                  desc: "Tracks streaks alongside daily wellbeing metrics so users can spot overload before momentum drops.",
+                },
+                {
+                  title: "Code-Split SPA & Installable PWA",
+                  desc: "Lazy-loaded route chunks, Geist and DM Sans variable fonts, and web manifest support for fast mobile access.",
+                },
+              ],
+            },
+            es: {
+              summary:
+                "Sistema de productividad que unifica tareas diarias, rachas de hábitos, metas de 12 semanas y métricas de bienestar en una sola plataforma.",
+              role: "Full Stack y UX/UI",
+              type: "App Web de Productividad",
+              status: "En producción",
+              challenge:
+                "Muchas personas reparten tareas, hábitos y objetivos trimestrales en apps aisladas, perdiendo claridad sobre cómo su ejecución diaria impacta sus metas y bienestar.",
+              solution:
+                "Desarrollé una SPA en React conectada a Node.js y PostgreSQL que vincula tareas diarias, constancia en hábitos y bloques de 12 semanas dentro de una sola interfaz.",
+              highlights: [
+                {
+                  title: "Arquitectura de metas a 12 semanas",
+                  desc: "Divide objetivos trimestrales en bloques semanales conectados directamente con tareas diarias y hábitos recurrentes.",
+                },
+                {
+                  title: "Seguimiento de hábitos y bienestar",
+                  desc: "Cruza el cumplimiento diario con métricas de bienestar personal para detectar sobrecarga antes de perder ritmo.",
+                },
+                {
+                  title: "SPA con code-splitting y PWA",
+                  desc: "Carga diferida por rutas, tipografía variable Geist y DM Sans y manifiesto instalable para uso ágil en móvil.",
+                },
+              ],
+            },
           },
           {
+            slug: "forja",
             cat: "FULLSTACK",
             catColor: "#B2D5E5",
-            title: "Forja — Hypertrophy App",
-            desc: "Premium training intelligence platform for serious athletes with progressive logic.",
-            tags: ["Astro", "TypeScript", "PostgreSQL"],
+            year: "2025",
+            title: "Forja: Hypertrophy App",
+            domain: "forja-hypertrophy.vercel.app",
+            link: "https://forja-hypertrophy.vercel.app/",
             bg: "#0A0A0B",
             thumb: `<img src="assets/forja-logo.png" alt="Forja" style="width:100%;height:100%;object-fit:contain;padding:6px;display:block;" />`,
-            link: "https://forja-hypertrophy.vercel.app/",
+            screenshot: "assets/proj-forja.png",
+            stack: [
+              "Astro",
+              "TypeScript",
+              "PostgreSQL",
+              "PWA Offline",
+              "AI Analysis",
+            ],
+            en: {
+              summary:
+                "Hypertrophy training and 1-on-1 coaching platform for logging sets, RIR/RPE, nutrition, and AI-assisted session analysis.",
+              role: "Full Stack & Product Design",
+              type: "Fitness & Coaching PWA",
+              status: "Live in production",
+              challenge:
+                "Lifters and coaches rely on scattered spreadsheets and chat threads that break down in gyms with poor cellular reception.",
+              solution:
+                "Engineered an offline-first dark PWA using Astro, TypeScript, and PostgreSQL with progressive overload tracking, a coach workspace, and post-session AI reviews.",
+              highlights: [
+                {
+                  title: "Offline-First Gym Logging",
+                  desc: "Installable on iOS and Android with local session persistence and an automatic sync queue when connectivity returns.",
+                },
+                {
+                  title: "Automated 1RM & PR Detection",
+                  desc: "Records weight, reps, and RIR/RPE per set, estimates 1RM via the Epley formula on 1 to 12 rep sets, and flags new personal records.",
+                },
+                {
+                  title: "1-on-1 Coaching Mesocycles",
+                  desc: "Captures onboarding assessments so coaches build weekly training and nutrition plans while monitoring muscle-group volume.",
+                },
+                {
+                  title: "Macro Tracking & Grocery Lists",
+                  desc: "Organizes calorie and macro targets by meal slot and generates a weekly shopping list from assigned nutrition plans.",
+                },
+              ],
+            },
+            es: {
+              summary:
+                "Plataforma de entrenamiento de hipertrofia y asesoría 1 a 1 para registrar series, RIR/RPE, nutrición y análisis de sesión con IA.",
+              role: "Full Stack y Diseño de Producto",
+              type: "PWA de Entrenamiento y Coaching",
+              status: "En producción",
+              challenge:
+                "Atletas y entrenadores dependen de hojas de cálculo dispersas y chats que fallan dentro de gimnasios sin cobertura móvil.",
+              solution:
+                "Construí una PWA en modo oscuro con Astro, TypeScript y PostgreSQL que funciona sin conexión, integra panel de coach y analiza cada sesión al terminar.",
+              highlights: [
+                {
+                  title: "Registro offline en el gimnasio",
+                  desc: "Instalable en iOS y Android con persistencia local de la sesión y cola de sincronización automática al recuperar red.",
+                },
+                {
+                  title: "Cálculo automático de 1RM y récords",
+                  desc: "Registra peso, repeticiones y RIR/RPE por serie, estima el 1RM con la fórmula de Epley (1 a 12 reps) y alerta marcas personales.",
+                },
+                {
+                  title: "Panel de asesoría 1 a 1",
+                  desc: "Integra evaluación inicial del atleta para diseñar mesociclos semanales y supervisar volumen por grupo muscular en tiempo real.",
+                },
+                {
+                  title: "Nutrición y lista de supermercado",
+                  desc: "Controla metas calóricas y macros por franja horaria y genera automáticamente la lista de compras semanal.",
+                },
+              ],
+            },
           },
           {
+            slug: "cyraquiz",
             cat: "FULLSTACK",
             catColor: "#C6FF34",
+            year: "2025",
             title: "CyraQuiz",
-            desc: "Real-time interactive educational quiz platform with AI generation and teacher dashboard.",
-            tags: ["React", "Node.js", "Sockets"],
+            domain: "cyraquiz-frontend.vercel.app",
+            link: "https://cyraquiz-frontend.vercel.app/",
             bg: "linear-gradient(135deg, #3B0918, #5A0E24)",
             thumb: `<img src="assets/cyraquiz-logo.png" alt="CYRAQuiz" style="width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box;display:block;" />`,
-            link: "https://cyraquiz-frontend.vercel.app/",
+            screenshot: "assets/proj-cyraquiz.png",
+            stack: ["React", "Vite", "Node.js", "Socket.IO", "AI Generation"],
+            en: {
+              summary:
+                "Real-time gamified quiz platform with AI question generation, live PIN rooms, and an educator analytics dashboard.",
+              role: "Full Stack & UX/UI",
+              type: "Real-Time EdTech App",
+              status: "Live in production",
+              challenge:
+                "Teachers spend hours building assessments manually while students need zero-friction mobile access without mandatory accounts or app installs.",
+              solution:
+                "Built a live classroom engine with React, Node.js, and Socket.IO that pairs AI-assisted quiz authoring with instant PIN room joins and synchronized scoring.",
+              highlights: [
+                {
+                  title: "Real-Time Socket Synchronization",
+                  desc: "Broadcasts question transitions, countdown timers, and live answer tallies across host and student devices over WebSockets.",
+                },
+                {
+                  title: "Frictionless PIN Join Flow",
+                  desc: "Students enter a room code directly from the browser with zero account creation or native downloads required.",
+                },
+                {
+                  title: "AI-Assisted Question Authoring",
+                  desc: "Generates structured quiz drafts for teachers to edit, organize, and launch from their dashboard.",
+                },
+              ],
+            },
+            es: {
+              summary:
+                "Plataforma de quizzes interactivos en tiempo real con generación mediante IA, salas por PIN y panel de control para docentes.",
+              role: "Full Stack y UX/UI",
+              type: "Plataforma EdTech en Tiempo Real",
+              status: "En producción",
+              challenge:
+                "Los docentes invierten horas redactando evaluaciones mientras los estudiantes necesitan entrar desde el navegador sin instalaciones ni cuentas previas.",
+              solution:
+                "Desarrollé un motor en tiempo real con React, Node.js y Socket.IO que combina creación de cuestionarios con IA y salas sincronizadas por PIN.",
+              highlights: [
+                {
+                  title: "Sincronización en vivo con WebSockets",
+                  desc: "Coordina cambios de pregunta, temporizadores y conteo de respuestas en tiempo real entre anfitrión y estudiantes.",
+                },
+                {
+                  title: "Acceso inmediato sin registro",
+                  desc: "Los estudiantes se unen con un código PIN directamente desde cualquier navegador móvil sin descargar aplicaciones.",
+                },
+                {
+                  title: "Generación de cuestionarios con IA",
+                  desc: "Asiste al docente creando borradores estructurados listos para revisar, ajustar y lanzar en clase.",
+                },
+              ],
+            },
+          },
+          {
+            slug: "portal-universidad",
+            cat: "FULLSTACK",
+            catColor: "#B2D5E5",
+            year: "2025",
+            title: "Portal Universidad",
+            domain: "intranet-pi-blond.vercel.app",
+            link: "https://intranet-pi-blond.vercel.app/cuentas/login/",
+            bg: "linear-gradient(135deg, #0b0b0d, #1c1114)",
+            thumb: `<svg viewBox="0 0 88 88" width="88" height="88" aria-hidden="true"><rect width="88" height="88" fill="#0b0b0d"/><rect x="10" y="10" width="68" height="68" rx="8" fill="none" stroke="rgba(178,213,229,.18)" stroke-width="1"/><rect x="18" y="20" width="22" height="3" rx="1.5" fill="#d00000"/><text x="18" y="48" font-family="monospace" font-size="16" font-weight="700" fill="#f5f5f5">PU</text><rect x="18" y="57" width="44" height="3" rx="1.5" fill="rgba(245,245,245,.28)"/><rect x="18" y="64" width="30" height="3" rx="1.5" fill="rgba(245,245,245,.16)"/></svg>`,
+            screenshot: "assets/proj-intranet.png",
+            stack: [
+              "Django",
+              "Python",
+              "PostgreSQL",
+              "Cloudinary",
+              "HTML / CSS",
+            ],
+            en: {
+              summary:
+                "Corporate intranet portal centralizing internal requests, official documents, and institutional announcements behind role-based auth.",
+              role: "Full Stack & UI Design",
+              type: "Institutional Intranet",
+              status: "Live in production",
+              challenge:
+                "Internal workflows, policy documents, and campus notices lived across scattered emails and shared folders with no unified entry point.",
+              solution:
+                "Built a server-rendered Django portal with session authentication, structured request management, document storage, and an institutional notice feed.",
+              highlights: [
+                {
+                  title: "Session Auth & CSRF Protection",
+                  desc: "Split-screen authentication flow powered by Django sessions, strict validation, and administrator-controlled access.",
+                },
+                {
+                  title: "Centralized Request Tracking",
+                  desc: "Replaces email chains with a structured workspace for submitting and following up on internal requests.",
+                },
+                {
+                  title: "Cloudinary Asset & Static Delivery",
+                  desc: "Serves corporate stylesheets, scripts, and institutional files reliably across serverless deployments.",
+                },
+              ],
+            },
+            es: {
+              summary:
+                "Portal intranet corporativo para gestionar solicitudes internas, consultar documentos institucionales y centralizar avisos.",
+              role: "Full Stack y Diseño UI",
+              type: "Intranet Institucional",
+              status: "En producción",
+              challenge:
+                "Las solicitudes internas, documentos oficiales y avisos dependían de correos dispersos y carpetas compartidas sin control centralizado.",
+              solution:
+                "Construí un portal en Django con autenticación por sesiones, gestión estructurada de solicitudes, repositorio documental y tablero de avisos.",
+              highlights: [
+                {
+                  title: "Autenticación y protección CSRF",
+                  desc: "Flujo de acceso en pantalla dividida respaldado por sesiones de Django, validación de formularios y cuentas administradas.",
+                },
+                {
+                  title: "Gestión centralizada de solicitudes",
+                  desc: "Sustituye cadenas de correo por un espacio único para registrar y dar seguimiento a trámites internos.",
+                },
+                {
+                  title: "Entrega estática con Cloudinary",
+                  desc: "Distribuye estilos, scripts y documentos corporativos de forma estable sobre despliegue serverless.",
+                },
+              ],
+            },
           },
         ];
+
+        window.PROJECTS_DATA = PROJECTS;
+
+        function getLang() {
+          return typeof currentLang !== "undefined" ? currentLang : "en";
+        }
 
         const preview = document.getElementById("proj-preview");
         const prevThumb = document.getElementById("prev-thumb");
@@ -6370,7 +7340,7 @@
           targetX = 0,
           targetY = 0,
           rafId = null,
-          isOpen = false;
+          isHoverOpen = false;
 
         const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -6379,148 +7349,496 @@
           cardY = lerp(cardY, targetY, 0.12);
           preview.style.left = Math.round(cardX) + "px";
           preview.style.top = Math.round(cardY) + "px";
-          if (isOpen) rafId = requestAnimationFrame(tick);
+          if (isHoverOpen) rafId = requestAnimationFrame(tick);
         }
 
-        function populate(idx) {
-          const p = projects[idx];
+        function populatePreview(idx) {
+          const p = PROJECTS[idx];
+          if (!p) return;
+          const copy = p[getLang()] || p.en;
           prevThumb.style.background = p.bg;
           prevThumb.style.position = "relative";
           prevThumb.style.overflow = "hidden";
           prevThumb.innerHTML = p.thumb;
           prevCat.innerHTML = `<span style="color:${p.catColor};font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.14em;">${p.cat}</span>`;
           prevTitle.textContent = p.title;
-          prevDesc.textContent = p.desc;
-          prevTags.innerHTML = p.tags
+          prevDesc.textContent = copy.summary;
+          prevTags.innerHTML = p.stack
+            .slice(0, 3)
             .map((t) => `<span class="tech-tag">${t}</span>`)
             .join("");
         }
 
-        document.querySelectorAll(".proj-row").forEach((row) => {
-          const idx = parseInt(row.dataset.index);
-          const title = row.querySelector(".proj-title");
-          const num = row.querySelector(".proj-num");
-          const arrow = row.querySelector(".proj-arrow");
-          const cat = row.querySelector(".proj-cat");
-          const p = projects[idx];
-
-          row.addEventListener("mouseenter", (e) => {
-            isOpen = true;
-            populate(idx);
-
-            // Position card near mouse before animating in
-            let x = e.clientX + 32;
-            let y = e.clientY - 80;
-            if (x + 350 > window.innerWidth) x = e.clientX - 358;
-            if (y < 8) y = 8;
-            if (y + 170 > window.innerHeight) y = window.innerHeight - 178;
-            cardX = targetX = x;
-            cardY = targetY = y;
-            preview.style.left = x + "px";
-            preview.style.top = y + "px";
-
-            // Smooth entrance — scale+fade+rise with GSAP
-            gsap.killTweensOf(preview);
-            gsap.fromTo(
-              preview,
-              { opacity: 0, scale: 0.86, y: 18, filter: "blur(6px)" },
-              {
-                opacity: 1,
-                scale: 1,
-                y: 0,
-                filter: "blur(0px)",
-                duration: 0.42,
-                ease: "expo.out",
-              }
-            );
-
-            gsap.to(title, {
-              color: "#F5F5F5",
-              letterSpacing: "-.04em",
-              duration: 0.22,
-              ease: "power2.out",
-            });
-            gsap.to(num, {
-              color: p.catColor,
-              duration: 0.22,
-              ease: "power2.out",
-            });
-            gsap.to(arrow, {
-              color: p.catColor,
-              rotation: 45,
-              scale: 1.25,
-              duration: 0.28,
-              ease: "back.out(1.4)",
-            });
-            gsap.to(cat, { opacity: 1, duration: 0.2 });
-            gsap.to(row, {
-              borderColor: "rgba(178,213,229,.22)",
-              duration: 0.22,
-            });
-
-            document.querySelectorAll(".proj-row").forEach((r) => {
-              if (r !== row)
-                gsap.to(r.querySelector(".proj-title"), {
-                  opacity: 0.22,
-                  duration: 0.22,
-                });
-            });
-
-            cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(tick);
-          });
-
-          row.addEventListener("mouseleave", () => {
-            isOpen = false;
-            cancelAnimationFrame(rafId);
-            rafId = null;
-
-            // Smooth exit — shrink+fade+drop
+        function hidePreview() {
+          isHoverOpen = false;
+          cancelAnimationFrame(rafId);
+          rafId = null;
+          if (!preview) return;
+          if (typeof gsap !== "undefined" && !REDUCED_MOTION) {
             gsap.killTweensOf(preview);
             gsap.to(preview, {
               opacity: 0,
               scale: 0.88,
               y: 14,
               filter: "blur(4px)",
-              duration: 0.32,
+              duration: 0.22,
               ease: "power3.in",
             });
+          } else {
+            preview.style.opacity = "0";
+          }
+        }
 
-            gsap.to(title, {
-              color: "rgba(245,245,245,.55)",
-              letterSpacing: "-.025em",
-              duration: 0.22,
-              ease: "power2.out",
-            });
-            gsap.to(num, { color: "rgba(245,245,245,.5)", duration: 0.22 });
-            gsap.to(arrow, {
-              color: "rgba(245,245,245,.5)",
-              rotation: 0,
-              scale: 1,
-              duration: 0.22,
-              ease: "power2.out",
-            });
-            gsap.to(cat, { opacity: 0, duration: 0.18 });
-            gsap.to(row, {
-              borderColor: "rgba(178,213,229,.08)",
-              duration: 0.22,
-            });
-            document
-              .querySelectorAll(".proj-title")
-              .forEach((t) => gsap.to(t, { opacity: 1, duration: 0.22 }));
+        // ── CASE STUDY DRAWER CONTROLLER ─────────────────────
+        const drawer = document.getElementById("proj-drawer");
+        const backdrop = document.getElementById("proj-drawer-backdrop");
+        const pdScroll = document.getElementById("pd-scroll");
+        const pdContent = document.getElementById("pd-content");
+        const pdClose = document.getElementById("pd-close");
+        const pdDot = document.getElementById("pd-dot");
+        const pdIndex = document.getElementById("pd-index");
+        const pdCat = document.getElementById("pd-cat");
+        const pdLogoBadge = document.getElementById("pd-logo-badge");
+        const pdYear = document.getElementById("pd-year");
+        const pdTitle = document.getElementById("pd-title");
+        const pdSummary = document.getElementById("pd-summary");
+        const pdLiveLink = document.getElementById("pd-live-link");
+        const pdCopyLink = document.getElementById("pd-copy-link");
+        const pdCopyLabel = document.getElementById("pd-copy-label");
+        const pdMetaRole = document.getElementById("pd-meta-role");
+        const pdMetaType = document.getElementById("pd-meta-type");
+        const pdMetaYear = document.getElementById("pd-meta-year");
+        const pdMetaStatus = document.getElementById("pd-meta-status");
+        const pdDomain = document.getElementById("pd-domain");
+        const pdBarLink = document.getElementById("pd-bar-link");
+        const pdScreenshot = document.getElementById("pd-screenshot");
+        const pdShotFallback = document.getElementById("pd-shot-fallback");
+        const pdChallenge = document.getElementById("pd-challenge");
+        const pdSolution = document.getElementById("pd-solution");
+        const pdHighlightsList = document.getElementById("pd-highlights-list");
+        const pdStackList = document.getElementById("pd-stack-list");
+        const pdPrev = document.getElementById("pd-prev");
+        const pdNext = document.getElementById("pd-next");
+        const pdPrevName = document.getElementById("pd-prev-name");
+        const pdNextName = document.getElementById("pd-next-name");
+
+        let activeProjectIndex = -1;
+        let lastTriggerEl = null;
+        let copyTimer = null;
+
+        function renderProject(idx) {
+          const p = PROJECTS[idx];
+          if (!p) return;
+          const lang = getLang();
+          const copy = p[lang] || p.en;
+          const total = String(PROJECTS.length).padStart(2, "0");
+          const currentNum = String(idx + 1).padStart(2, "0");
+
+          pdIndex.textContent = `${currentNum} / ${total}`;
+          pdCat.textContent = p.cat;
+          pdCat.style.color = p.catColor;
+          pdDot.style.background = p.catColor;
+
+          pdLogoBadge.style.background = p.bg;
+          pdLogoBadge.innerHTML = p.thumb;
+          pdYear.textContent = p.year;
+          pdTitle.textContent = p.title;
+          pdSummary.textContent = copy.summary;
+
+          pdLiveLink.href = p.link;
+          pdBarLink.href = p.link;
+          pdDomain.textContent = p.domain;
+
+          pdMetaRole.textContent = copy.role;
+          pdMetaType.textContent = copy.type;
+          pdMetaYear.textContent = p.year;
+          pdMetaStatus.textContent = copy.status;
+
+          pdShotFallback.hidden = true;
+          pdShotFallback.style.background = p.bg;
+          pdShotFallback.innerHTML = `<div style="width:96px;height:96px;">${p.thumb}</div>`;
+          pdScreenshot.style.display = "block";
+          pdScreenshot.alt =
+            lang === "es"
+              ? `Captura de pantalla de ${p.title}`
+              : `${p.title} interface screenshot`;
+          pdScreenshot.src = p.screenshot;
+          pdScreenshot.onerror = () => {
+            pdScreenshot.style.display = "none";
+            pdShotFallback.hidden = false;
+          };
+          pdScreenshot.onload = () => {
+            pdScreenshot.style.display = "block";
+            pdShotFallback.hidden = true;
+          };
+
+          pdChallenge.textContent = copy.challenge;
+          pdSolution.textContent = copy.solution;
+
+          pdHighlightsList.innerHTML = copy.highlights
+            .map(
+              (item, i) => `
+              <li class="pd-hl-item">
+                <span class="pd-hl-num">${String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <div class="pd-hl-title">${item.title}</div>
+                  <p class="pd-hl-desc">${item.desc}</p>
+                </div>
+              </li>`
+            )
+            .join("");
+
+          pdStackList.innerHTML = p.stack
+            .map((tech) => `<span class="pd-stack-pill">${tech}</span>`)
+            .join("");
+
+          const prevIdx = (idx - 1 + PROJECTS.length) % PROJECTS.length;
+          const nextIdx = (idx + 1) % PROJECTS.length;
+          pdPrev.dataset.targetIdx = String(prevIdx);
+          pdNext.dataset.targetIdx = String(nextIdx);
+          pdPrevName.textContent = `${String(prevIdx + 1).padStart(2, "0")} · ${PROJECTS[prevIdx].title}`;
+          pdNextName.textContent = `${String(nextIdx + 1).padStart(2, "0")} · ${PROJECTS[nextIdx].title}`;
+
+          pdCopyLink.classList.remove("copied");
+          if (typeof i18n !== "undefined" && i18n[lang]) {
+            pdCopyLabel.textContent = i18n[lang].pdCopyLink;
+          }
+        }
+
+        function setHashForProject(slug, push) {
+          const targetHash = slug ? `#project=${slug}` : "";
+          if (window.location.hash === targetHash) return;
+          const newUrl =
+            window.location.pathname + window.location.search + targetHash;
+          if (push) {
+            history.pushState({ projectSlug: slug }, "", newUrl);
+          } else {
+            history.replaceState({ projectSlug: slug }, "", newUrl);
+          }
+        }
+
+        function openProjectDrawer(idx, opts = {}) {
+          if (idx < 0 || idx >= PROJECTS.length || !drawer) return;
+          const { pushHistory = true, triggerEl = null } = opts;
+          lastTriggerEl = triggerEl || document.activeElement;
+          activeProjectIndex = idx;
+
+          hidePreview();
+          renderProject(idx);
+          if (pdScroll) pdScroll.scrollTop = 0;
+
+          document.documentElement.style.overflow = "hidden";
+          document.body.style.overflow = "hidden";
+          if (window.__lenis && typeof window.__lenis.stop === "function") {
+            window.__lenis.stop();
+          }
+
+          backdrop.classList.add("open");
+          drawer.classList.add("open");
+          drawer.setAttribute("aria-hidden", "false");
+
+          if (pushHistory) {
+            setHashForProject(PROJECTS[idx].slug, true);
+          }
+
+          requestAnimationFrame(() => {
+            pdClose.focus({ preventScroll: true });
           });
+        }
 
-          row.addEventListener("mousemove", (e) => {
-            let x = e.clientX + 32;
-            let y = e.clientY - 80;
-            if (x + 350 > window.innerWidth) x = e.clientX - 358;
-            if (y < 8) y = 8;
-            if (y + 170 > window.innerHeight) y = window.innerHeight - 178;
-            targetX = x;
-            targetY = y;
+        function closeProjectDrawer(opts = {}) {
+          if (!drawer || !drawer.classList.contains("open")) return;
+          const { updateHistory = true } = opts;
+
+          backdrop.classList.remove("open");
+          drawer.classList.remove("open");
+          drawer.setAttribute("aria-hidden", "true");
+          activeProjectIndex = -1;
+
+          document.documentElement.style.overflow = "";
+          document.body.style.overflow = "";
+          if (window.__lenis && typeof window.__lenis.start === "function") {
+            window.__lenis.start();
+          }
+
+          if (updateHistory && window.location.hash.startsWith("#project=")) {
+            history.replaceState(
+              null,
+              "",
+              window.location.pathname + window.location.search
+            );
+          }
+
+          if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+            lastTriggerEl.focus({ preventScroll: true });
+          }
+          lastTriggerEl = null;
+        }
+
+        function switchProject(newIdx) {
+          if (newIdx < 0 || newIdx >= PROJECTS.length) return;
+          activeProjectIndex = newIdx;
+          setHashForProject(PROJECTS[newIdx].slug, false);
+
+          if (REDUCED_MOTION || !pdContent) {
+            renderProject(newIdx);
+            if (pdScroll) pdScroll.scrollTop = 0;
+            return;
+          }
+
+          pdContent.classList.add("pd-switching");
+          setTimeout(() => {
+            renderProject(newIdx);
+            if (pdScroll) pdScroll.scrollTop = 0;
+            requestAnimationFrame(() => {
+              pdContent.classList.remove("pd-switching");
+            });
+          }, 130);
+        }
+
+        window.__refreshProjectDrawer = function () {
+          if (activeProjectIndex >= 0 && drawer.classList.contains("open")) {
+            renderProject(activeProjectIndex);
+          }
+        };
+
+        if (pdClose) {
+          pdClose.addEventListener("click", () => closeProjectDrawer());
+        }
+        if (backdrop) {
+          backdrop.addEventListener("click", () => closeProjectDrawer());
+        }
+        if (pdPrev) {
+          pdPrev.addEventListener("click", () => {
+            const target = parseInt(pdPrev.dataset.targetIdx, 10);
+            if (!Number.isNaN(target)) switchProject(target);
+          });
+        }
+        if (pdNext) {
+          pdNext.addEventListener("click", () => {
+            const target = parseInt(pdNext.dataset.targetIdx, 10);
+            if (!Number.isNaN(target)) switchProject(target);
+          });
+        }
+        if (pdCopyLink) {
+          pdCopyLink.addEventListener("click", () => {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).catch(() => {});
+            const lang = getLang();
+            pdCopyLink.classList.add("copied");
+            if (typeof i18n !== "undefined" && i18n[lang]) {
+              pdCopyLabel.textContent = i18n[lang].pdCopied;
+            } else {
+              pdCopyLabel.textContent = "Link copied";
+            }
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              pdCopyLink.classList.remove("copied");
+              if (typeof i18n !== "undefined" && i18n[lang]) {
+                pdCopyLabel.textContent = i18n[lang].pdCopyLink;
+              } else {
+                pdCopyLabel.textContent = "Copy project link";
+              }
+            }, 2200);
+          });
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (!drawer || !drawer.classList.contains("open")) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeProjectDrawer();
+            return;
+          }
+          if (e.key === "ArrowLeft" && activeProjectIndex >= 0) {
+            e.preventDefault();
+            switchProject(
+              (activeProjectIndex - 1 + PROJECTS.length) % PROJECTS.length
+            );
+            return;
+          }
+          if (e.key === "ArrowRight" && activeProjectIndex >= 0) {
+            e.preventDefault();
+            switchProject((activeProjectIndex + 1) % PROJECTS.length);
+            return;
+          }
+          if (e.key === "Tab") {
+            const focusables = Array.from(
+              drawer.querySelectorAll(
+                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+              )
+            ).filter((el) => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+
+        function syncFromHash() {
+          const match = window.location.hash.match(/^#project=([a-z0-9-]+)$/i);
+          if (match) {
+            const idx = PROJECTS.findIndex((p) => p.slug === match[1]);
+            if (idx >= 0) {
+              if (drawer.classList.contains("open")) {
+                if (activeProjectIndex !== idx) switchProject(idx);
+              } else {
+                const row = document.querySelector(
+                  `.proj-row[data-index="${idx}"]`
+                );
+                openProjectDrawer(idx, {
+                  pushHistory: false,
+                  triggerEl: row,
+                });
+              }
+              return;
+            }
+          }
+          if (drawer.classList.contains("open")) {
+            closeProjectDrawer({ updateHistory: false });
+          }
+        }
+
+        window.addEventListener("hashchange", syncFromHash);
+        window.addEventListener("popstate", syncFromHash);
+
+        document.querySelectorAll(".proj-row").forEach((row) => {
+          const idx = parseInt(row.dataset.index, 10);
+          row.addEventListener("click", () => {
+            openProjectDrawer(idx, { pushHistory: true, triggerEl: row });
+          });
+          row.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openProjectDrawer(idx, { pushHistory: true, triggerEl: row });
+            }
           });
         });
-      });
+
+        document.addEventListener("DOMContentLoaded", function () {
+          syncFromHash();
+
+          if (typeof gsap === "undefined" || REDUCED_MOTION) return;
+
+          document.querySelectorAll(".proj-row").forEach((row) => {
+            const idx = parseInt(row.dataset.index, 10);
+            const title = row.querySelector(".proj-title");
+            const num = row.querySelector(".proj-num");
+            const arrow = row.querySelector(".proj-arrow");
+            const cat = row.querySelector(".proj-cat");
+            const p = PROJECTS[idx];
+            if (!p) return;
+
+            row.addEventListener("mouseenter", (e) => {
+              if (drawer.classList.contains("open")) return;
+              isHoverOpen = true;
+              populatePreview(idx);
+
+              let x = e.clientX + 32;
+              let y = e.clientY - 80;
+              if (x + 350 > window.innerWidth) x = e.clientX - 358;
+              if (y < 8) y = 8;
+              if (y + 170 > window.innerHeight) y = window.innerHeight - 178;
+              cardX = targetX = x;
+              cardY = targetY = y;
+              preview.style.left = x + "px";
+              preview.style.top = y + "px";
+
+              gsap.killTweensOf(preview);
+              gsap.fromTo(
+                preview,
+                { opacity: 0, scale: 0.86, y: 18, filter: "blur(6px)" },
+                {
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  duration: 0.42,
+                  ease: "expo.out",
+                }
+              );
+
+              gsap.to(title, {
+                color: "#F5F5F5",
+                letterSpacing: "-.04em",
+                duration: 0.22,
+                ease: "power2.out",
+              });
+              gsap.to(num, {
+                color: p.catColor,
+                duration: 0.22,
+                ease: "power2.out",
+              });
+              gsap.to(arrow, {
+                color: p.catColor,
+                rotation: 45,
+                scale: 1.25,
+                duration: 0.28,
+                ease: "back.out(1.4)",
+              });
+              gsap.to(cat, { opacity: 1, duration: 0.2 });
+              gsap.to(row, {
+                borderColor: "rgba(178,213,229,.22)",
+                duration: 0.22,
+              });
+
+              document.querySelectorAll(".proj-row").forEach((r) => {
+                if (r !== row)
+                  gsap.to(r.querySelector(".proj-title"), {
+                    opacity: 0.22,
+                    duration: 0.22,
+                  });
+              });
+
+              cancelAnimationFrame(rafId);
+              rafId = requestAnimationFrame(tick);
+            });
+
+            row.addEventListener("mouseleave", () => {
+              hidePreview();
+
+              gsap.to(title, {
+                color: "rgba(245,245,245,.55)",
+                letterSpacing: "-.025em",
+                duration: 0.22,
+                ease: "power2.out",
+              });
+              gsap.to(num, { color: "rgba(245,245,245,.5)", duration: 0.22 });
+              gsap.to(arrow, {
+                color: "rgba(245,245,245,.5)",
+                rotation: 0,
+                scale: 1,
+                duration: 0.22,
+                ease: "power2.out",
+              });
+              gsap.to(cat, { opacity: 0, duration: 0.18 });
+              gsap.to(row, {
+                borderColor: "rgba(178,213,229,.08)",
+                duration: 0.22,
+              });
+              document
+                .querySelectorAll(".proj-title")
+                .forEach((t) => gsap.to(t, { opacity: 1, duration: 0.22 }));
+            });
+
+            row.addEventListener("mousemove", (e) => {
+              let x = e.clientX + 32;
+              let y = e.clientY - 80;
+              if (x + 350 > window.innerWidth) x = e.clientX - 358;
+              if (y < 8) y = 8;
+              if (y + 170 > window.innerHeight) y = window.innerHeight - 178;
+              targetX = x;
+              targetY = y;
+            });
+          });
+        });
+      })();
 
       // ── JOURNEY SWIPE HINT ─────────────────────────────
       // La pista desaparece en cuanto el usuario descubre el gesto
@@ -6661,7 +7979,22 @@
             "Nine months building interfaces and product experiences: from wireframe to production frontend.",
           workEye: "02 / WORK",
           workTitle: "Selected<br /><span class='tg'>projects</span>",
-          workCount: "03 projects",
+          workCount: "04 projects",
+          pdLiveSite: "Visit live site",
+          pdCopyLink: "Copy project link",
+          pdCopied: "Link copied",
+          pdRole: "Role",
+          pdType: "Type",
+          pdYear: "Year",
+          pdStatus: "Status",
+          pdChallenge: "The challenge",
+          pdSolution: "The solution",
+          pdHighlights: "Engineering & UX highlights",
+          pdStack: "Tech stack",
+          pdPrev: "← Previous",
+          pdNext: "Next →",
+          pdCloseLabel: "Close project details",
+          pdRowPrefix: "Open case study for ",
           procEye: "03 / PROCESS",
           procTitle: "How I <span class='tg'>build</span>",
           proc1T: "Research",
@@ -6720,7 +8053,22 @@
             "Nueve meses construyendo interfaces y experiencias de producto: desde wireframes hasta frontend en producción.",
           workEye: "02 / PROYECTOS",
           workTitle: "Proyectos<br /><span class='tg'>destacados</span>",
-          workCount: "03 proyectos",
+          workCount: "04 proyectos",
+          pdLiveSite: "Ver sitio en vivo",
+          pdCopyLink: "Copiar enlace",
+          pdCopied: "Enlace copiado",
+          pdRole: "Rol",
+          pdType: "Tipo",
+          pdYear: "Año",
+          pdStatus: "Estado",
+          pdChallenge: "El reto",
+          pdSolution: "La solución",
+          pdHighlights: "Decisiones técnicas y de UX",
+          pdStack: "Stack tecnológico",
+          pdPrev: "← Anterior",
+          pdNext: "Siguiente →",
+          pdCloseLabel: "Cerrar detalles del proyecto",
+          pdRowPrefix: "Abrir caso de estudio de ",
           procEye: "03 / PROCESO",
           procTitle: "Cómo <span class='tg'>construyo</span>",
           proc1T: "Investigar",
@@ -6828,8 +8176,40 @@
           if (wEye) wEye.innerText = t.workEye;
           const wTitle = workHdr.querySelector("h2");
           if (wTitle) wTitle.innerHTML = t.workTitle;
-          const wCount = workHdr.querySelector("> span");
+          const wCount = workHdr.querySelector(":scope > span");
           if (wCount) wCount.innerText = t.workCount;
+        }
+        document.querySelectorAll(".proj-row").forEach((row) => {
+          const titleEl = row.querySelector(".proj-title");
+          if (titleEl) {
+            row.setAttribute(
+              "aria-label",
+              t.pdRowPrefix + titleEl.textContent.trim()
+            );
+          }
+        });
+
+        // Case study drawer static labels
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val !== undefined) el.textContent = val;
+        };
+        setTxt("pd-live-label", t.pdLiveSite);
+        setTxt("pd-copy-label", t.pdCopyLink);
+        setTxt("pd-lbl-role", t.pdRole);
+        setTxt("pd-lbl-type", t.pdType);
+        setTxt("pd-lbl-year", t.pdYear);
+        setTxt("pd-lbl-status", t.pdStatus);
+        setTxt("pd-lbl-challenge", t.pdChallenge);
+        setTxt("pd-lbl-solution", t.pdSolution);
+        setTxt("pd-lbl-highlights", t.pdHighlights);
+        setTxt("pd-lbl-stack", t.pdStack);
+        setTxt("pd-lbl-prev", t.pdPrev);
+        setTxt("pd-lbl-next", t.pdNext);
+        const pdCloseBtn = document.getElementById("pd-close");
+        if (pdCloseBtn) pdCloseBtn.setAttribute("aria-label", t.pdCloseLabel);
+        if (typeof window.__refreshProjectDrawer === "function") {
+          window.__refreshProjectDrawer();
         }
 
         // Process
